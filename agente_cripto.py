@@ -3,8 +3,8 @@ import asyncio
 import pandas as pd
 import ta
 
-TELEGRAM_TOKEN = "SEU_TELEGRAM_TOKEN"
-TELEGRAM_CHAT_ID = "SEU_TELEGRAM_CHAT_ID"
+TELEGRAM_TOKEN = "9046046192:AAHwM64QqlXSv_ZHvImCTiSp5r_NYmPdyHU"
+TELEGRAM_CHAT_ID = "6536824346"
 
 def obter_fear_and_greed():
     try:
@@ -30,7 +30,7 @@ def analisar_mercado(symbol="BTCUSDT"):
     
     # Indicadores Técnicos
     df['rsi'] = ta.momentum.rsi(df['close'], window=14)
-    df['ema200'] = ta.trend.ema_indicator(df['close'], window=50) # Ajustado para janelas curtas
+    df['ema200'] = ta.trend.ema_indicator(df['close'], window=50)
     df['atr'] = ta.volatility.average_true_range(df['high'], df['low'], df['close'], window=14)
     
     preco_atual = df['close'].iloc[-1]
@@ -42,11 +42,11 @@ def analisar_mercado(symbol="BTCUSDT"):
     # Detecção de Baleia (Volume 3x maior que a média)
     alerta_baleia = "⚠️ MOVIMENTO DE BALEIA DETECTADO!" if vol_atual > (vol_media * 3) else "Volume Normal"
     
-    # Gestão de Risco (Risco/Retorno 1:2 e 1:3)
+    # Gestão de Risco (Risco/Retorno 1:1.5, 1:2 e 1:3)
     sl = preco_atual - (atr_atual * 1.5)
     tp1 = preco_atual + (atr_atual * 1.5)
-    tp2 = preco_atual + (atr_atual * 3.0)  # 1:2
-    tp3 = preco_atual + (atr_atual * 4.5)  # 1:3
+    tp2 = preco_atual + (atr_atual * 3.0)
+    tp3 = preco_atual + (atr_atual * 4.5)
     
     # Viés da Tendência
     tendencia = "ALTA 🟢" if preco_atual > df['ema200'].iloc[-1] else "BAIXA 🔴"
