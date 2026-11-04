@@ -2,6 +2,7 @@ import requests
 import asyncio
 import pandas as pd
 import ta
+import time
 
 TELEGRAM_TOKEN = "9046046192:AAHwM64QqlXSv_ZHvImCTiSp5r_NYmPdyHU"
 TELEGRAM_CHAT_ID = "6536824346"
@@ -42,7 +43,7 @@ def analisar_mercado(symbol="BTCUSDT"):
     # Detecção de Baleia (Volume 3x maior que a média)
     alerta_baleia = "⚠️ MOVIMENTO DE BALEIA DETECTADO!" if vol_atual > (vol_media * 3) else "Volume Normal"
     
-    # Gestão de Risco (Risco/Retorno 1:1.5, 1:2 e 1:3)
+    # Gestão de Risco
     sl = preco_atual - (atr_atual * 1.5)
     tp1 = preco_atual + (atr_atual * 1.5)
     tp2 = preco_atual + (atr_atual * 3.0)
@@ -63,10 +64,11 @@ def analisar_mercado(symbol="BTCUSDT"):
     }
 
 async def disparar_telegram():
-    dados = analisar_mercado("BTCUSDT")
-    sentimento = obter_fear_and_greed()
-    
-    mensagem = f"""
+    try:
+        dados = analisar_mercado("BTCUSDT")
+        sentimento = obter_fear_and_greed()
+        
+        mensagem = f"""
 🚀 <b>AGENTE CRIPTO PRO - ANALISE DAY TRADE</b> 🚀
 
 📌 <b>BTC/USDT:</b> ${dados['preco']:,.2f}
@@ -83,16 +85,20 @@ async def disparar_telegram():
 
 🌐 <a href="https://liberdadedestino.github.io/cripto-agente/">Acessar Dashboard Pro</a>
 """
-    
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": TELEGRAM_CHAT_ID,
-        "text": mensagem,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": True
-    }
-    requests.post(url, json=payload)
-    print("Alerta enviado com sucesso!")
+        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+        payload = {
+            "chat_id": TELEGRAM_CHAT_ID,
+            "text": mensagem,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True
+        }
+        requests.post(url, json=payload)
+        print("Alerta enviado com sucesso!")
+    except Exception as e:
+        print(f"Erro ao disparar alerta: {e}")
 
 if __name__ == "__main__":
-    asyncio.run(disparar_telegram())
+    while True:
+        asyncio.run(disparar_telegram())
+        # Aguarda 3600 segundos (1 hora) antes do próximo disparo
+        time.sleep(3600)
