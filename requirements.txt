@@ -1,0 +1,6 @@
+requests
+python-telegram-bot
+flask
+gunicorn
+pandas
+ta
