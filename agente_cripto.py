@@ -1,15 +1,23 @@
-import requests
+import os
+import sys
+
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
+
+if __name__ == "__main__" and (not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID):
+    print("Defina TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID no ambiente (Render > Environment). Nada foi enviado.")
+    sys.exit(1)
+
 import asyncio
-import pandas as pd
-import ta
 import time
 
-TELEGRAM_TOKEN = "9046046192:AAHwM64QqlXSv_ZHvImCTiSp5r_NYmPdyHU"
-TELEGRAM_CHAT_ID = "6536824346"
+import pandas as pd
+import requests
+import ta
 
 def obter_fear_and_greed():
     try:
-        res = requests.get("https://api.alternative.me/fng/").json()
+        res = requests.get("https://api.alternative.me/fng/", timeout=15).json()
         val = res['data'][0]['value']
         clas = res['data'][0]['value_classification']
         return f"{val} ({clas})"
@@ -18,7 +26,7 @@ def obter_fear_and_greed():
 
 def obter_dados_klines(symbol="BTCUSDT", interval="5m", limit=100):
     url = f"https://api.binance.com/api/v3/klines?symbol={symbol}&interval={interval}&limit={limit}"
-    data = requests.get(url).json()
+    data = requests.get(url, timeout=15).json()
     df = pd.DataFrame(data, columns=['time', 'open', 'high', 'low', 'close', 'volume', '_', '_', '_', '_', '_', '_'])
     df['close'] = df['close'].astype(float)
     df['high'] = df['high'].astype(float)
@@ -92,7 +100,7 @@ async def disparar_telegram():
             "parse_mode": "HTML",
             "disable_web_page_preview": True
         }
-        requests.post(url, json=payload)
+        requests.post(url, json=payload, timeout=15)
         print("Alerta enviado com sucesso!")
     except Exception as e:
         print(f"Erro ao disparar alerta: {e}")
