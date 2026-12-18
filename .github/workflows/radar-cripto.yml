@@ -6,8 +6,13 @@ on:
     - cron: "7 * * * *"
   workflow_dispatch:
 
+# write: o robô commita sinais.json (registro de sinais/backtest) de volta.
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: radar-cripto
+  cancel-in-progress: false
 
 jobs:
   alerta:
@@ -20,8 +25,19 @@ jobs:
           python-version: "3.12"
       - name: Instalar dependências
         run: pip install -r requirements.txt
-      - name: Rodar análise e enviar alerta
+      - name: Rodar análise, registrar sinal e enviar alerta
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python agente_cripto.py --once
+      - name: Commitar registro de sinais (se mudou)
+        run: |
+          git config user.name "RadarCripto Bot"
+          git config user.email "actions@github.com"
+          git add sinais.json
+          if git diff --cached --quiet; then
+            echo "sinais.json sem mudanças."
+          else
+            git commit -m "RadarCripto: registro de sinais e backtest atualizado"
+            git push
+          fi
