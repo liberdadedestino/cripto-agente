@@ -106,7 +106,12 @@ async def disparar_telegram():
         print(f"Erro ao disparar alerta: {e}")
 
 if __name__ == "__main__":
-    while True:
+    import sys
+    if "--once" in sys.argv:
+        # Modo agendado (GitHub Actions): roda uma vez e sai
         asyncio.run(disparar_telegram())
-        # Aguarda 3600 segundos (1 hora) antes do próximo disparo
-        time.sleep(3600)
+    else:
+        while True:
+            asyncio.run(disparar_telegram())
+            # Aguarda 3600 segundos (1 hora) antes do próximo disparo
+            time.sleep(3600)
