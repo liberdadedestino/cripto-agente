@@ -1,351 +1,701 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TERMINAL CRIPTO PRO | Inteligência & Radar de Mercado</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background: #07090e; color: #f3f4f6; }
-        .glass-card { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .glow-green { box-shadow: 0 0 25px rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.3); }
-        .glow-red { box-shadow: 0 0 25px rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.3); }
-        .glow-amber { box-shadow: 0 0 25px rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3); }
-        .glow-purple { box-shadow: 0 0 25px rgba(168, 85, 247, 0.12); border-color: rgba(168, 85, 247, 0.3); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RadarCripto — leitura do mercado em tempo real</title>
+<meta name="description" content="Dashboard do RadarCripto: preços ao vivo, gráficos, leitura do momento em linguagem simples, oportunidades, cautela e garimpo de airdrops. Não é recomendação de investimento.">
+<style>
+:root{
+  --bg:#07090d; --bg2:#0b0f16; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.09); --text:#f2f5f9; --muted:#9aa7b8; --faint:#67758a;
+  --green:#16c784; --red:#ea3943; --gold:#f0b90b; --cyan:#22d3ee; --violet:#8b7cf6;
+  --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:
+  radial-gradient(900px 500px at 85% -10%,rgba(240,185,11,.10),transparent 60%),
+  radial-gradient(800px 500px at -10% 0%,rgba(34,211,238,.08),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg) 320px);
+  color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 64px}
+.mono{font-variant-numeric:tabular-nums}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,13,.82);border-bottom:1px solid var(--line)}
+.header-in{max-width:1280px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.logo .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),#b8860b);color:#111;font-size:1.05rem;box-shadow:0 6px 18px rgba(240,185,11,.35)}
+.logo small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--muted);font-size:.85rem;font-weight:600;padding:7px 11px;border-radius:999px}
+nav a:hover{color:var(--text);background:var(--card2);text-decoration:none}
+.live{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(22,199,132,.6);animation:pulse 2s infinite}
+.pulse.off{background:var(--red);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
+.btn{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600}
+.btn:hover{border-color:rgba(255,255,255,.25)}
+.tape{overflow:hidden;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.tape-track{display:flex;gap:34px;width:max-content;padding:8px 0;animation:tape 55s linear infinite;font-size:.85rem}
+.tape:hover .tape-track{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+.disclaimer{margin:16px 0 0;padding:12px 16px;border:1px solid rgba(240,185,11,.35);background:rgba(240,185,11,.07);border-radius:14px;font-size:.88rem;color:#f5d67a}
+.disclaimer b{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+.hero-bias .big{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.hero-bias p{color:var(--muted);margin-top:8px;font-size:.95rem}
+.breadth{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:600}
+.meter{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--red),#f59e0b 45%,#eab308 55%,var(--green));position:relative;margin:14px 0 6px}
+.meter .needle{position:absolute;top:-5px;width:4px;height:22px;border-radius:2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.7);transition:left .8s ease;transform:translateX(-50%)}
+.meter-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--faint);font-weight:600}
+.fg-value{font-size:2.6rem;font-weight:800;line-height:1}
+.fg-label{font-weight:700;margin-top:2px}
+.movers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.movers h3{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.movers li{list-style:none;display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.06);font-size:.92rem}
+.movers li:last-child{border-bottom:none}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:16px;margin-top:16px;align-items:start}
+section{margin-top:16px}
+.section-title{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin:26px 0 4px}
+.section-sub{color:var(--muted);font-size:.93rem;margin-bottom:14px;max-width:760px}
+.asset-list{display:flex;flex-direction:column;gap:8px}
+.asset{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--text)}
+.asset:hover{border-color:rgba(255,255,255,.28)}
+.asset.active{border-color:var(--gold);background:rgba(240,185,11,.06)}
+.coin{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.95rem;color:#0b0f16}
+.asset .name{font-weight:700}
+.asset .sub{font-size:.78rem;color:var(--muted)}
+.asset .price{text-align:right;font-weight:700}
+.asset .chg{text-align:right;font-size:.85rem;font-weight:700}
+.badge{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.badge.buy{background:rgba(22,199,132,.15);color:var(--green)}
+.badge.sell{background:rgba(234,57,67,.15);color:#ff7a82}
+.badge.neutral{background:rgba(154,167,184,.16);color:var(--muted)}
+.chart-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.chart-head .sym{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.chart-head .price{font-size:1.5rem;font-weight:800}
+.tf{display:flex;gap:6px;margin-left:auto}
+.tf button{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.85rem}
+.tf button.active{background:var(--gold);color:#111;border-color:var(--gold)}
+canvas#chart{width:100%;height:380px;display:block;margin-top:10px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.indicators{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.ind{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.ind .k{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.ind .v{font-size:1.15rem;font-weight:800;margin-top:2px}
+.ind .hint{font-size:.78rem;color:var(--muted);margin-top:2px}
+.reading{display:grid;grid-template-columns:280px 1fr;gap:20px}
+.reading .bias-big{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.score-ring{font-size:.85rem;color:var(--muted);margin-top:6px}
+.reasons{list-style:none;display:flex;flex-direction:column;gap:10px}
+.reasons li{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.94rem}
+.reasons li b{display:block;margin-bottom:2px}
+.scenarios{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.scenario{border-radius:14px;padding:14px;font-size:.92rem;border:1px solid var(--line)}
+.scenario.up-s{background:rgba(22,199,132,.07);border-color:rgba(22,199,132,.3)}
+.scenario.down-s{background:rgba(234,57,67,.07);border-color:rgba(234,57,67,.3)}
+.scenario b{display:block;margin-bottom:4px}
+.rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rank li{list-style:none;display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.rank li:last-child{border-bottom:none}
+.rank .pos{width:28px;height:28px;border-radius:9px;background:var(--card2);display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
+.rank .why{font-size:.82rem;color:var(--muted)}
+.rank .right{margin-left:auto;text-align:right;flex:none}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.source-card h3{font-size:1.05rem;margin-bottom:6px}
+.source-card p{color:var(--muted);font-size:.92rem;margin-bottom:10px}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(240,185,11,.4);border-radius:999px;padding:2px 9px;margin-bottom:10px}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:.94rem}
+.checklist li{padding-left:28px;position:relative;color:#dbe4ef}
+.checklist li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.checklist li.warn::before{content:"✕";color:var(--red)}
+.guide h3{font-size:1rem;margin-bottom:6px}
+.guide p{color:var(--muted);font-size:.92rem}
+.bot-cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,rgba(34,211,238,.12),rgba(240,185,11,.10));border-color:rgba(34,211,238,.35)}
+.bot-cta .big{font-size:1.3rem;font-weight:800}
+.bot-cta p{color:var(--muted);max-width:640px}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.state{padding:26px;text-align:center;color:var(--muted)}
+.spinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1020px){.hero{grid-template-columns:1fr 1fr}.hero-bias{grid-column:1/-1}.grid{grid-template-columns:1fr}.reading{grid-template-columns:1fr}}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.rank-grid,.scenarios,.movers{grid-template-columns:1fr}canvas#chart{height:300px}nav{display:none}}
+@media(prefers-reduced-motion:reduce){.tape-track{animation:none}.pulse{animation:none}}
+</style>
 </head>
-<body class="min-h-screen pb-16">
+<body>
+<header>
+  <div class="header-in">
+    <div class="logo"><span class="dot" aria-hidden="true">◉</span><span>RadarCripto<small>leitura do mercado ao vivo</small></span></div>
+    <nav aria-label="Seções">
+      <a href="#mercado">Mercado</a><a href="#leitura">Leitura</a><a href="#rankings">Oportunidades</a>
+      <a href="#garimpo">Garimpo</a><a href="#guia">Como ler</a>
+    </nav>
+    <div class="live"><span class="pulse" id="liveDot" aria-hidden="true"></span><span id="updatedAt">conectando…</span></div>
+    <button class="btn" id="refreshBtn" type="button">Atualizar</button>
+  </div>
+  <div class="tape" aria-hidden="true"><div class="tape-track mono" id="tape"></div></div>
+</header>
 
-    <!-- BARRA SUPERIOR / HEADER -->
-    <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 px-6 py-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
-                <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-                    TERMINAL CRIPTO <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">PRO v2.0</span>
-                </h1>
-            </div>
-            <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
-                <span class="hidden sm:inline">REDE: MONITORAÇÃO ATIVA</span>
-                <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
-                    🟢 DADOS AO VIVO
-                </span>
-            </div>
+<div class="wrap">
+  <p class="disclaimer"><b>Antes de tudo:</b> isto é uma leitura do momento feita por indicadores — <b>não é recomendação de investimento</b> e nada aqui promete lucro. Cripto é volátil e pode cair rápido; qualquer compra ou venda é decisão e risco seus. Use como um mapa, não como piloto automático.</p>
+
+  <div class="hero">
+    <div class="card hero-bias">
+      <h2>O mercado agora</h2>
+      <div class="big" id="marketBias">Lendo o mercado…</div>
+      <p id="marketSummary">Buscando preços ao vivo dos principais ativos.</p>
+      <div class="breadth" id="breadth"></div>
+    </div>
+    <div class="card">
+      <h2>Medo &amp; Ganância</h2>
+      <div class="fg-value mono" id="fgValue">—</div>
+      <div class="fg-label" id="fgLabel">carregando…</div>
+      <div class="meter" role="img" aria-label="Medidor de medo e ganância"><div class="needle" id="fgNeedle" style="left:50%"></div></div>
+      <div class="meter-labels"><span>Medo extremo</span><span>Neutro</span><span>Ganância extrema</span></div>
+      <p style="color:var(--muted);font-size:.85rem;margin-top:10px">O humor geral de quem investe em cripto. Medo extremo costuma acompanhar quedas fortes; ganância extrema, euforia — os dois pedem cautela.</p>
+    </div>
+    <div class="card">
+      <h2>Últimas 24 horas</h2>
+      <div class="movers">
+        <div><h3 class="up">Maiores altas</h3><ul id="topGainers"><li>—</li></ul></div>
+        <div><h3 class="down">Maiores baixas</h3><ul id="topLosers"><li>—</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="mercado">
+    <h2 class="section-title">Ativos acompanhados</h2>
+    <p class="section-sub">Preço e variação de 24h ao vivo. Toque num ativo para ver o gráfico e a leitura dele. O selo é o viés do momento (comprador, vendedor ou neutro) — uma leitura dos indicadores, não uma ordem.</p>
+    <div class="grid">
+      <div class="asset-list" id="assetList" aria-label="Ativos">
+        <div class="card state"><div class="spinner"></div>Carregando preços…</div>
+      </div>
+      <div class="card" id="chartCard">
+        <div class="chart-head">
+          <div>
+            <div class="sym" id="chartSym">BTC/USDT</div>
+            <div style="color:var(--muted);font-size:.88rem" id="chartName">Bitcoin</div>
+          </div>
+          <div>
+            <div class="price mono" id="chartPrice">—</div>
+            <div class="mono" id="chartChg" style="font-weight:700;text-align:right">—</div>
+          </div>
+          <div class="tf" role="group" aria-label="Período do gráfico">
+            <button type="button" data-tf="15m">15m</button>
+            <button type="button" data-tf="1h" class="active">1h</button>
+            <button type="button" data-tf="4h">4h</button>
+            <button type="button" data-tf="1d">1d</button>
+          </div>
         </div>
-    </header>
+        <canvas id="chart" aria-label="Gráfico de candles do ativo selecionado"></canvas>
+        <div class="legend">
+          <span><i style="background:#22d3ee"></i>EMA 9 (curta)</span>
+          <span><i style="background:#f0b90b"></i>EMA 21 (média)</span>
+          <span><i style="background:#8b7cf6"></i>EMA 50 (longa)</span>
+          <span>Barras embaixo = volume de negociação</span>
+        </div>
+        <div class="indicators" id="indicators"></div>
+      </div>
+    </div>
+  </section>
 
-    <main class="max-w-7xl mx-auto px-4 md:px-6 pt-8 space-y-12">
+  <section id="leitura">
+    <div class="card">
+      <h2>Leitura do momento — <span id="readingSym">BTC</span></h2>
+      <div class="reading">
+        <div>
+          <div class="bias-big" id="biasBig">—</div>
+          <div class="meter" role="img" aria-label="Medidor de viés"><div class="needle" id="biasNeedle" style="left:50%"></div></div>
+          <div class="meter-labels"><span>Vendedor</span><span>Neutro</span><span>Comprador</span></div>
+          <p class="score-ring" id="confidence">Confiança da leitura: —</p>
+          <p class="score-ring">Viés é probabilidade, não certeza: ele resume o que os indicadores mostram agora e muda quando o preço muda.</p>
+        </div>
+        <div>
+          <ul class="reasons" id="reasons"></ul>
+          <div class="scenarios">
+            <div class="scenario up-s"><b>Se subir…</b><span id="scenarioUp">—</span></div>
+            <div class="scenario down-s"><b>Se cair…</b><span id="scenarioDown">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- PAINEL DE AIRDROPS & FREE-MINTS -->
-        <section>
-            <div class="flex items-center gap-2 mb-4">
-                <span class="text-xl">🎁</span>
-                <h2 class="text-lg font-bold text-purple-400 uppercase tracking-wider">Oportunidades Diárias Gratuitas (Airdrops & Free-Mints)</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                
-                <div class="glass-card glow-purple p-5 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-3">
-                            <span class="px-2.5 py-1 text-[10px] font-bold rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30">NFT FREE-MINT</span>
-                            <span class="text-xs text-slate-400 font-mono">Rede: Monad</span>
-                        </div>
-                        <h3 class="font-bold text-white text-base mb-1">Monad Early Access Pass</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">Mint de chave digital para teste de estresse da rede. Concede elegibilidade primária para distribuição do token nativo.</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                        <span class="text-slate-400">Custo Est: <strong class="text-emerald-400 font-mono">$0.00</strong></span>
-                        <a href="https://monad.xyz" target="_blank" class="px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 font-semibold transition border border-purple-500/30">Resgatar Pass →</a>
-                    </div>
-                </div>
+  <section id="rankings">
+    <h2 class="section-title">Onde olhar agora</h2>
+    <p class="section-sub">Ranking derivado dos mesmos indicadores (tendência, RSI, volume e variação de 24h). “Oportunidade” aqui significa só que os sinais estão mais favoráveis neste momento — não é garantia de subida, e “cautela” não é ordem de venda.</p>
+    <div class="rank-grid">
+      <div class="card"><h2 class="up">Sinais mais favoráveis</h2><ul class="rank" id="rankBuy"></ul></div>
+      <div class="card"><h2 class="down">Cautela / sinais fracos</h2><ul class="rank" id="rankSell"></ul></div>
+    </div>
+  </section>
 
-                <div class="glass-card glow-purple p-5 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-3">
-                            <span class="px-2.5 py-1 text-[10px] font-bold rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30">AIRDROP CLAIMS</span>
-                            <span class="text-xs text-slate-400 font-mono">Rede: Base</span>
-                        </div>
-                        <h3 class="font-bold text-white text-base mb-1">Base Ecosystem Badge</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">Reivindicação de selo de fidelidade para usuários ativos em protocolos de empréstimo parceiros da Coinbase.</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                        <span class="text-slate-400">Gás Est: <strong class="text-emerald-400 font-mono">&lt; $0.20</strong></span>
-                        <a href="https://base.org" target="_blank" class="px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 font-semibold transition border border-purple-500/30">Claim Badge →</a>
-                    </div>
-                </div>
+  <section id="garimpo">
+    <h2 class="section-title">Garimpo: airdrops e tokens grátis</h2>
+    <p class="section-sub">Airdrop é quando um projeto distribui tokens de graça para quem usa a plataforma ou cumpre tarefas. Dá para garimpar, mas é também o golpe mais comum do mundo cripto. Use só as fontes abaixo, sempre conferindo o endereço oficial do projeto antes de conectar qualquer carteira.</p>
+    <div class="cards3">
+      <div class="card source-card"><span class="tag">Agregador</span><h3>CoinMarketCap Airdrops</h3>
+        <p>Lista de campanhas em andamento com prazos e tarefas, mantida por um dos maiores sites de dados cripto.</p>
+        <a href="https://coinmarketcap.com/airdrop/" target="_blank" rel="noopener noreferrer">coinmarketcap.com/airdrop ↗</a></div>
+      <div class="card source-card"><span class="tag">Agregador</span><h3>Airdrops.io</h3>
+        <p>Curadoria antiga e conhecida de airdrops confirmados e especulativos, com passo a passo de cada um.</p>
+        <a href="https://airdrops.io/" target="_blank" rel="noopener noreferrer">airdrops.io ↗</a></div>
+      <div class="card source-card"><span class="tag">Exchange</span><h3>Binance Airdrops</h3>
+        <p>Campanhas dentro da própria Binance (Launchpool, Megadrop e afins). Confira sempre se você está no site/app oficial.</p>
+        <a href="https://www.binance.com/en/airdrop" target="_blank" rel="noopener noreferrer">binance.com/en/airdrop ↗</a></div>
+      <div class="card source-card"><span class="tag">Dados</span><h3>DefiLlama Airdrops</h3>
+        <p>Projetos sem token que podem distribuir no futuro, com dados de uso real da plataforma.</p>
+        <a href="https://defillama.com/airdrops" target="_blank" rel="noopener noreferrer">defillama.com/airdrops ↗</a></div>
+      <div class="card source-card"><span class="tag">Tarefas</span><h3>Galxe</h3>
+        <p>Plataforma de missões de projetos cripto; muitas campanhas de pontos e recompensas passam por aqui.</p>
+        <a href="https://galxe.com/" target="_blank" rel="noopener noreferrer">galxe.com ↗</a></div>
+      <div class="card source-card"><span class="tag">Tarefas</span><h3>Zealy</h3>
+        <p>Missões sociais e de comunidade com rankings; usado por projetos novos para distribuir recompensas.</p>
+        <a href="https://zealy.io/" target="_blank" rel="noopener noreferrer">zealy.io ↗</a></div>
+    </div>
+    <div class="rank-grid" style="margin-top:16px">
+      <div class="card">
+        <h2>Checklist anti-golpe</h2>
+        <ul class="checklist">
+          <li class="warn">Nunca pague “taxa” para receber airdrop. Airdrop de verdade não cobra para entregar.</li>
+          <li class="warn">Nunca digite sua frase-semente (seed phrase) em site nenhum. Quem pede, é golpe.</li>
+          <li class="warn">Desconfie de link que chegou por DM, comentário ou anúncio — golpe adora se passar por projeto famoso.</li>
+          <li>Confira o endereço do site letra por letra e chegue nele pelo site oficial do projeto, não pelo link que te mandaram.</li>
+          <li>Use uma carteira separada, com pouco saldo, só para garimpo. Sua carteira principal fica fora disso.</li>
+          <li>Antes de assinar qualquer transação, leia o que ela autoriza; revogue permissões antigas de tempos em tempos.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>O que observar no garimpo</h2>
+        <ul class="checklist">
+          <li>Projetos com uso real e comunidade ativa têm mais chance de distribuir algo que vale.</li>
+          <li>Pontos e rankings nem sempre viram token — trate como aposta de tempo, não como salário.</li>
+          <li>Anote o que você fez em cada projeto (data, carteira, tarefas) para não perder prazos de resgate.</li>
+          <li>Quando receber token grátis, confira o contrato oficial antes de vender ou trocar — existe token falso com o mesmo nome.</li>
+          <li>Imposto e registro: guarde os comprovantes; ganho com cripto pode precisar ser declarado.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-                <div class="glass-card glow-purple p-5 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-3">
-                            <span class="px-2.5 py-1 text-[10px] font-bold rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30">TESTNET REWARD</span>
-                            <span class="text-xs text-slate-400 font-mono">Rede: Aleo</span>
-                        </div>
-                        <h3 class="font-bold text-white text-base mb-1">Aleo zk-Privacy Badge</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">Execução de 1 transação anônima na rede de testes para qualificação automática no airdrop de incentivo.</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                        <span class="text-slate-400">Custo Est: <strong class="text-emerald-400 font-mono">$0.00</strong></span>
-                        <a href="https://aleo.org" target="_blank" class="px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 font-semibold transition border border-purple-500/30">Executar Teste →</a>
-                    </div>
-                </div>
+  <section id="guia">
+    <h2 class="section-title">Como ler isto sem ser especialista</h2>
+    <p class="section-sub">Quatro ideias explicam quase tudo nesta página.</p>
+    <div class="cards3 guide">
+      <div class="card"><h3>Tendência (EMAs)</h3><p>As linhas coloridas são médias do preço. Preço acima delas e linhas subindo = vento a favor de quem compra. Preço abaixo e linhas caindo = vento contra. Operar a favor do vento costuma ser menos sofrido do que contra.</p></div>
+      <div class="card"><h3>RSI: o termômetro</h3><p>Vai de 0 a 100. Acima de 70, o ativo subiu muito rápido e pode estar “caro” no curto prazo. Abaixo de 30, caiu muito e pode estar “barato” — mas barato pode ficar mais barato. É termômetro, não bola de cristal.</p></div>
+      <div class="card"><h3>Volume: quanta gente participou</h3><p>Subida com volume alto tem mais gente concordando; subida com volume baixo é frágil. Volume explodindo numa queda pode ser pânico — ou gente grande comprando o desconto.</p></div>
+      <div class="card"><h3>Suporte e resistência</h3><p>Suporte é um “chão” onde o preço parou de cair antes; resistência é um “teto” onde parou de subir. Romper o teto com volume costuma abrir espaço; perder o chão costuma acelerar a queda.</p></div>
+      <div class="card"><h3>Medo &amp; Ganância</h3><p>Resume o humor do mercado. Euforia (ganância extrema) historicamente aparece perto de topos; pânico (medo extremo), perto de fundos. Serve para dosar o tamanho da aposta, não para prever o dia da virada.</p></div>
+      <div class="card"><h3>Gestão de risco</h3><p>Defina antes quanto você aceita perder se der errado, e respeite. Nunca opere com dinheiro de conta essencial, evite alavancagem enquanto aprende e desconfie de qualquer “lucro garantido”.</p></div>
+    </div>
+  </section>
 
-            </div>
-        </section>
+  <section>
+    <div class="card bot-cta">
+      <div>
+        <div class="big">RadarCripto no seu Telegram 📡</div>
+        <p>O bot <b>@MeuRadarCriptoBot</b> analisa o BTC de hora em hora (RSI, médias, volume e Medo &amp; Ganância) e manda o alerta direto no Telegram. Esta página é o painel; o bot é o vigia.</p>
+      </div>
+      <a class="btn" href="https://t.me/MeuRadarCriptoBot" target="_blank" rel="noopener noreferrer" style="margin-left:auto">Abrir o bot ↗</a>
+    </div>
+  </section>
 
-        <!-- NOVOS LANÇAMENTOS (PRÓXIMAS 48H) -->
-        <section>
-            <div class="flex items-center gap-2 mb-4">
-                <span class="text-xl">🔥</span>
-                <h2 class="text-lg font-bold text-amber-400 uppercase tracking-wider">Top 5 Próximos Lançamentos (Janela de 48h)</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                
-                <!-- Token 1 -->
-                <div class="glass-card glow-amber p-4 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-[11px] font-mono font-bold text-amber-400">Amanhã 14:00</span>
-                            <span class="px-1.5 py-0.5 rounded text-[9px] bg-amber-500/20 text-amber-300 font-bold">HOT</span>
-                        </div>
-                        <h3 class="font-bold text-white text-base">SuiEcosystem <span class="text-amber-400 text-xs">($SECO)</span></h3>
-                        <div class="mt-3 space-y-1.5 text-xs text-slate-300">
-                            <p class="flex justify-between"><span>Mínimo:</span> <strong class="text-white font-mono">$10 USDT</strong></p>
-                            <p class="flex justify-between"><span>Corretora:</span> <strong class="text-amber-300 font-semibold">Bybit</strong></p>
-                            <p class="flex justify-between"><span>Bloqueio:</span> <strong class="text-emerald-400 font-semibold">Livre (0%)</strong></p>
-                        </div>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800/80">
-                        <p class="text-[11px] text-slate-400 leading-tight mb-3">TGE direto em Spot. Potencial de alta de +200% nos primeiros minutos de abertura.</p>
-                        <a href="https://www.bybit.com/trade/spot/SECO/USDT" target="_blank" class="block w-full py-1.5 text-center text-xs font-bold rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition">
-                            Acessar na Bybit ↗
-                        </a>
-                    </div>
-                </div>
+  <footer>
+    <span>Dados ao vivo: Binance (data-api.binance.vision) e Alternative.me (Fear &amp; Greed). Preços em USDT.</span>
+    <span>Leitura por indicadores — não é recomendação de investimento.</span>
+  </footer>
+</div>
+<script>
+"use strict";
+/* RadarCripto — dados ao vivo de APIs públicas sem chave.
+   Binance data-api.binance.vision (mirror público, sem bloqueio geográfico)
+   e Alternative.me (Fear & Greed). Leitura por indicadores, sem promessa. */
+var API = "https://data-api.binance.vision/api/v3";
+var ASSETS = [
+  {sym:"BTC",  name:"Bitcoin",   color:"#f7931a"},
+  {sym:"ETH",  name:"Ethereum",  color:"#8b9cf9"},
+  {sym:"SOL",  name:"Solana",    color:"#9945ff"},
+  {sym:"BNB",  name:"BNB Chain", color:"#f0b90b"},
+  {sym:"XRP",  name:"XRP",       color:"#9aa7b8"},
+  {sym:"ADA",  name:"Cardano",   color:"#3468d1"},
+  {sym:"DOGE", name:"Dogecoin",  color:"#c2a633"},
+  {sym:"AVAX", name:"Avalanche", color:"#e84142"},
+  {sym:"LINK", name:"Chainlink", color:"#2a5ada"},
+  {sym:"POL",  name:"Polygon",   color:"#8247e5"}
+];
+var state = { selected:"BTC", tf:"1h", tickers:{}, analysis:{}, fearGreed:null, lastUpdate:0, candles:[] };
 
-                <!-- Token 2 -->
-                <div class="glass-card glow-amber p-4 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-[11px] font-mono font-bold text-amber-400">Em 36h</span>
-                            <span class="px-1.5 py-0.5 rounded text-[9px] bg-slate-800 text-slate-400 font-bold">LAUNCH</span>
-                        </div>
-                        <h3 class="font-bold text-white text-base">Kinetix AI <span class="text-amber-400 text-xs">($KAI)</span></h3>
-                        <div class="mt-3 space-y-1.5 text-xs text-slate-300">
-                            <p class="flex justify-between"><span>Mínimo:</span> <strong class="text-white font-mono">$50 USDT</strong></p>
-                            <p class="flex justify-between"><span>Corretora:</span> <strong class="text-amber-300 font-semibold">KuCoin</strong></p>
-                            <p class="flex justify-between"><span>Bloqueio:</span> <strong class="text-amber-400 font-semibold">20% TGE</strong></p>
-                        </div>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800/80">
-                        <p class="text-[11px] text-slate-400 leading-tight mb-3">Vesting de 80% em 4 meses protege a pressão de venda dos fundos de investimento.</p>
-                        <a href="https://www.kucoin.com/trade/KAI-USDT" target="_blank" class="block w-full py-1.5 text-center text-xs font-bold rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition">
-                            Acessar na KuCoin ↗
-                        </a>
-                    </div>
-                </div>
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fmtPrice(p){
+  if(!isFinite(p)) return "—";
+  var dec = p>=1000?0 : p>=100?1 : p>=1?2 : p>=0.01?4 : 6;
+  return "$ " + p.toLocaleString("pt-BR",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+function fmtPct(v){ return (v>0?"+":"") + v.toFixed(2).replace(".",",") + "%"; }
+function cls(v){ return v>0.05?"up":(v<-0.05?"down":"flat"); }
+function fetchJSON(url){
+  return fetch(url,{cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  });
+}
 
-                <!-- Token 3 -->
-                <div class="glass-card glow-amber p-4 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-[11px] font-mono font-bold text-amber-400">Amanhã 20:00</span>
-                            <span class="px-1.5 py-0.5 rounded text-[9px] bg-amber-500/20 text-amber-300 font-bold">DEX</span>
-                        </div>
-                        <h3 class="font-bold text-white text-base">OmniDEX <span class="text-amber-400 text-xs">($ODEX)</span></h3>
-                        <div class="mt-3 space-y-1.5 text-xs text-slate-300">
-                            <p class="flex justify-between"><span>Mínimo:</span> <strong class="text-white font-mono">$15 USDT</strong></p>
-                            <p class="flex justify-between"><span>Corretora:</span> <strong class="text-amber-300 font-semibold">OKX</strong></p>
-                            <p class="flex justify-between"><span>Bloqueio:</span> <strong class="text-emerald-400 font-semibold">Livre (0%)</strong></p>
-                        </div>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800/80">
-                        <p class="text-[11px] text-slate-400 leading-tight mb-3">Pool de liquidez concentrada na OKX Web3 com liquidez inicial de US$ 500k.</p>
-                        <a href="https://www.okx.com/trade-spot/odex-usdt" target="_blank" class="block w-full py-1.5 text-center text-xs font-bold rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition">
-                            Acessar na OKX ↗
-                        </a>
-                    </div>
-                </div>
+/* ---------- indicadores ---------- */
+function emaSeries(values, period){
+  var k = 2/(period+1), out = new Array(values.length).fill(null), prev = null;
+  for(var i=0;i<values.length;i++){
+    if(i < period-1) continue;
+    if(prev === null){
+      var s=0; for(var j=i-period+1;j<=i;j++) s+=values[j];
+      prev = s/period;
+    } else prev = values[i]*k + prev*(1-k);
+    out[i] = prev;
+  }
+  return out;
+}
+function rsiSeries(closes, period){
+  period = period||14;
+  var out = new Array(closes.length).fill(null);
+  if(closes.length <= period) return out;
+  var gain=0, loss=0, i, d;
+  for(i=1;i<=period;i++){ d=closes[i]-closes[i-1]; if(d>0)gain+=d; else loss-=d; }
+  gain/=period; loss/=period;
+  out[period] = loss===0?100:100-100/(1+gain/loss);
+  for(i=period+1;i<closes.length;i++){
+    d=closes[i]-closes[i-1];
+    gain=(gain*(period-1)+(d>0?d:0))/period;
+    loss=(loss*(period-1)+(d<0?-d:0))/period;
+    out[i]= loss===0?100:100-100/(1+gain/loss);
+  }
+  return out;
+}
+function analyze(candles, chg24){
+  var closes=candles.map(function(c){return c.close;});
+  var price=closes[closes.length-1];
+  var e9=emaSeries(closes,9), e21=emaSeries(closes,21), e50=emaSeries(closes,50);
+  var rsiArr=rsiSeries(closes,14);
+  var last=function(a){return a[a.length-1];};
+  var rsi=last(rsiArr);
+  var vols=candles.map(function(c){return c.volume;});
+  var volNow=vols[vols.length-1];
+  var volAvg=vols.slice(-21,-1).reduce(function(a,b){return a+b;},0)/Math.max(1,Math.min(20,vols.length-1));
+  var volRatio=volAvg>0?volNow/volAvg:1;
+  var recent=candles.slice(-60);
+  var support=Math.min.apply(null,recent.map(function(c){return c.low;}));
+  var resistance=Math.max.apply(null,recent.map(function(c){return c.high;}));
+  /* pontuação do viés: -100 (vendedor) a +100 (comprador) */
+  var score=0, reasons=[];
+  if(last(e9)>last(e21) && last(e21)>last(e50)){ score+=32; reasons.push({t:"Tendência de alta",d:"As médias curtas estão acima das longas e subindo — o vento sopra a favor de quem compra."}); }
+  else if(last(e9)<last(e21) && last(e21)<last(e50)){ score-=32; reasons.push({t:"Tendência de baixa",d:"As médias curtas estão abaixo das longas — o vento sopra contra quem compra; quedas podem continuar."}); }
+  else if(price>last(e50)){ score+=12; reasons.push({t:"Acima da média longa",d:"O preço está acima da EMA 50, mas as médias ainda não se alinharam — tendência indefinida, com leve vantagem compradora."}); }
+  else { score-=12; reasons.push({t:"Abaixo da média longa",d:"O preço está abaixo da EMA 50, mas sem alinhamento total das médias — cautela, viés levemente vendedor."}); }
+  if(rsi!==null){
+    if(rsi>=70){ score-=16; reasons.push({t:"RSI alto ("+Math.round(rsi)+")",d:"Subiu rápido demais no curto prazo; pode estar caro agora e respirar/corrigir antes de seguir."}); }
+    else if(rsi>=55){ score+=12; reasons.push({t:"RSI forte ("+Math.round(rsi)+")",d:"Compradores no comando sem euforia — força saudável, ainda sem sinal de exaustão."}); }
+    else if(rsi<=30){ score+=10; reasons.push({t:"RSI baixo ("+Math.round(rsi)+")",d:"Caiu muito e pode estar barato no curto prazo — mas barato pode ficar mais barato; espere confirmação."}); }
+    else if(rsi<=45){ score-=10; reasons.push({t:"RSI fraco ("+Math.round(rsi)+")",d:"Vendedores com vantagem no momento; falta força compradora para virar o jogo."}); }
+    else reasons.push({t:"RSI neutro ("+Math.round(rsi)+")",d:"Nem caro nem barato pelo termômetro — o próximo movimento depende mais da tendência e do volume."});
+  }
+  if(volRatio>=1.6){
+    var upCandle=candles[candles.length-1].close>=candles[candles.length-1].open;
+    score+= upCandle?12:-12;
+    reasons.push({t:"Volume explodindo ("+volRatio.toFixed(1).replace(".",",")+"× a média)",d:upCandle?"Muita gente negociando na subida — movimento com participação, mais confiável.":"Muita gente negociando na queda — pode ser pânico vendendo; cuidado redobrado."});
+  } else if(volRatio<=0.55){
+    reasons.push({t:"Volume baixo",d:"Pouca gente participando agora; movimentos assim são frágeis e podem reverter fácil."});
+  } else {
+    reasons.push({t:"Volume normal",d:"Participação dentro do padrão recente, sem sinal forte nem de euforia nem de pânico."});
+  }
+  if(isFinite(chg24)){
+    if(chg24>=4){ score+=8; } else if(chg24<=-4){ score-=8; }
+    else if(chg24>=1.5){ score+=4; } else if(chg24<=-1.5){ score-=4; }
+  }
+  score=Math.max(-100,Math.min(100,Math.round(score)));
+  var bias = score>=18?"comprador":(score<=-18?"vendedor":"neutro");
+  var agreement=Math.abs(score);
+  var confidence = agreement>=45?"alta":(agreement>=25?"média":"baixa");
+  return {price:price,rsi:rsi,ema9:last(e9),ema21:last(e21),ema50:last(e50),
+    ema9s:e9,ema21s:e21,ema50s:e50,volRatio:volRatio,support:support,resistance:resistance,
+    score:score,bias:bias,confidence:confidence,reasons:reasons.slice(0,3)};
+}
+function biasBadge(a){
+  if(!a) return '<span class="badge neutral">lendo…</span>';
+  if(a.bias==="comprador") return '<span class="badge buy">comprador</span>';
+  if(a.bias==="vendedor") return '<span class="badge sell">vendedor</span>';
+  return '<span class="badge neutral">neutro</span>';
+}
 
-                <!-- Token 4 -->
-                <div class="glass-card glow-amber p-4 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-[11px] font-mono font-bold text-amber-400">Em 42h</span>
-                            <span class="px-1.5 py-0.5 rounded text-[9px] bg-amber-500/20 text-amber-300 font-bold">BINANCE</span>
-                        </div>
-                        <h3 class="font-bold text-white text-base">LayerZero v2 <span class="text-amber-400 text-xs">($ZRO)</span></h3>
-                        <div class="mt-3 space-y-1.5 text-xs text-slate-300">
-                            <p class="flex justify-between"><span>Mínimo:</span> <strong class="text-white font-mono">$20 USDT</strong></p>
-                            <p class="flex justify-between"><span>Corretora:</span> <strong class="text-amber-300 font-semibold">Binance</strong></p>
-                            <p class="flex justify-between"><span>Bloqueio:</span> <strong class="text-emerald-400 font-semibold">Livre (0%)</strong></p>
-                        </div>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800/80">
-                        <p class="text-[11px] text-slate-400 leading-tight mb-3">Ativo de infraestrutura de interoperabilidade com volume esperado de US$ 50M+.</p>
-                        <a href="https://www.binance.com/pt/trade/ZRO_USDT" target="_blank" class="block w-full py-1.5 text-center text-xs font-bold rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition">
-                            Acessar na Binance ↗
-                        </a>
-                    </div>
-                </div>
+/* ---------- dados ---------- */
+function loadTickers(){
+  var symbols=encodeURIComponent(JSON.stringify(ASSETS.map(function(a){return a.sym+"USDT";})));
+  return fetchJSON(API+"/ticker/24hr?symbols="+symbols).then(function(rows){
+    rows.forEach(function(r){
+      state.tickers[r.symbol.replace("USDT","")] = {
+        price:parseFloat(r.lastPrice), chg:parseFloat(r.priceChangePercent),
+        high:parseFloat(r.highPrice), low:parseFloat(r.lowPrice), vol:parseFloat(r.quoteVolume)
+      };
+    });
+    state.lastUpdate=Date.now();
+  });
+}
+function loadKlines(sym,tf,limit){
+  return fetchJSON(API+"/klines?symbol="+sym+"USDT&interval="+tf+"&limit="+(limit||200)).then(function(rows){
+    return rows.map(function(r){return {t:r[0],open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[5]};});
+  });
+}
+function loadFearGreed(){
+  return fetchJSON("https://api.alternative.me/fng/?limit=1").then(function(j){
+    var d=j&&j.data&&j.data[0];
+    if(d) state.fearGreed={value:parseInt(d.value,10),label:d.value_classification};
+  }).catch(function(){ /* mantém o que tiver */ });
+}
+function loadAllAnalysis(){
+  /* análise 1h de todos os ativos para selos e rankings */
+  return Promise.all(ASSETS.map(function(a){
+    return loadKlines(a.sym,"1h",200).then(function(candles){
+      var t=state.tickers[a.sym];
+      state.analysis[a.sym]=analyze(candles,t?t.chg:NaN);
+    }).catch(function(){});
+  }));
+}
 
-                <!-- Token 5 -->
-                <div class="glass-card glow-amber p-4 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-[11px] font-mono font-bold text-amber-400">Em 48h</span>
-                            <span class="px-1.5 py-0.5 rounded text-[9px] bg-slate-800 text-slate-400 font-bold">SOLANA</span>
-                        </div>
-                        <h3 class="font-bold text-white text-base">DePIN Cloud <span class="text-amber-400 text-xs">($DCLOUD)</span></h3>
-                        <div class="mt-3 space-y-1.5 text-xs text-slate-300">
-                            <p class="flex justify-between"><span>Mínimo:</span> <strong class="text-white font-mono">$5 USDT</strong></p>
-                            <p class="flex justify-between"><span>Corretora:</span> <strong class="text-amber-300 font-semibold">Raydium</strong></p>
-                            <p class="flex justify-between"><span>Bloqueio:</span> <strong class="text-rose-400 font-semibold">30 dias</strong></p>
-                        </div>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800/80">
-                        <p class="text-[11px] text-slate-400 leading-tight mb-3">Trava total de 30 dias para investidores da pre-sale. Ideal para posicionamento prévio.</p>
-                        <a href="https://raydium.io/swap/" target="_blank" class="block w-full py-1.5 text-center text-xs font-bold rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition">
-                            Acessar na Raydium ↗
-                        </a>
-                    </div>
-                </div>
+/* ---------- render ---------- */
+function renderTape(){
+  var items=ASSETS.map(function(a){
+    var t=state.tickers[a.sym]; if(!t) return "";
+    return "<span><b>"+esc(a.sym)+"</b> "+fmtPrice(t.price)+' <span class="'+cls(t.chg)+'">'+fmtPct(t.chg)+"</span></span>";
+  }).join("");
+  $("tape").innerHTML=items+items;
+}
+function renderAssets(){
+  $("assetList").innerHTML=ASSETS.map(function(a){
+    var t=state.tickers[a.sym], an=state.analysis[a.sym];
+    return '<button type="button" class="asset'+(state.selected===a.sym?" active":"")+'" data-sym="'+a.sym+'" aria-pressed="'+(state.selected===a.sym)+'">'
+      +'<span class="coin" style="background:'+a.color+'">'+esc(a.sym.slice(0,1))+"</span>"
+      +'<span><span class="name">'+esc(a.sym)+"</span> "+biasBadge(an)
+      +'<span class="sub" style="display:block">'+esc(a.name)+(an?' · RSI '+Math.round(an.rsi):"")+"</span></span>"
+      +'<span><span class="price mono">'+(t?fmtPrice(t.price):"—")+'</span>'
+      +'<span class="chg mono '+(t?cls(t.chg):"flat")+'" style="display:block">'+(t?fmtPct(t.chg)+" (24h)":"")+"</span></span>"
+      +"</button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".asset"),function(el){
+    el.addEventListener("click",function(){ selectAsset(el.getAttribute("data-sym")); });
+  });
+}
+function renderHero(){
+  var list=ASSETS.map(function(a){return {a:a,t:state.tickers[a.sym],an:state.analysis[a.sym]};}).filter(function(x){return x.t;});
+  if(!list.length) return;
+  var ups=list.filter(function(x){return x.t.chg>0;}).length;
+  var scores=list.filter(function(x){return x.an;}).map(function(x){return x.an.score;});
+  var avg=scores.length?scores.reduce(function(s,v){return s+v;},0)/scores.length:0;
+  var btc=state.tickers.BTC;
+  var title,summary;
+  if(avg>=18){ title="Viés comprador"; summary="A maioria dos sinais aponta para cima agora. Isso é probabilidade, não promessa: subidas também respiram, e entrar no topo de um movimento rápido é o erro clássico."; }
+  else if(avg<=-18){ title="Viés vendedor"; summary="Os sinais pesam para baixo neste momento. Para quem está comprado, é hora de proteger; para quem quer comprar, paciência costuma pagar melhor que pressa em queda."; }
+  else { title="Mercado indeciso"; summary="Sinais misturados: nem compradores nem vendedores mandam com folga. Em mercado assim, operar menos e esperar definição costuma ser a melhor jogada."; }
+  $("marketBias").textContent=title;
+  $("marketSummary").textContent=summary;
+  $("breadth").innerHTML=
+    '<span class="chip">BTC <span class="mono">'+fmtPrice(btc.price)+'</span> <span class="'+cls(btc.chg)+'">'+fmtPct(btc.chg)+"</span></span>"
+    +'<span class="chip"><span class="up">'+ups+" em alta</span> · <span class=\"down\">"+(list.length-ups)+" em queda</span> (24h)</span>"
+    +'<span class="chip">Força média dos sinais: <b class="mono">'+(avg>0?"+":"")+Math.round(avg)+"</b> de -100 a +100</span>";
+  var sorted=list.slice().sort(function(x,y){return y.t.chg-x.t.chg;});
+  var li=function(x){return "<li><b>"+esc(x.a.sym)+'</b><span class="mono '+cls(x.t.chg)+'">'+fmtPct(x.t.chg)+"</span></li>";};
+  $("topGainers").innerHTML=sorted.slice(0,3).map(li).join("");
+  $("topLosers").innerHTML=sorted.slice(-3).reverse().map(li).join("");
+}
+var FG_PT={"Extreme Fear":"Medo extremo","Fear":"Medo","Neutral":"Neutro","Greed":"Ganância","Extreme Greed":"Ganância extrema"};
+function renderFearGreed(){
+  var fg=state.fearGreed; if(!fg) return;
+  $("fgValue").textContent=fg.value;
+  $("fgLabel").textContent=FG_PT[fg.label]||fg.label;
+  $("fgLabel").className="fg-label "+(fg.value>=55?"up":(fg.value<=45?"down":"flat"));
+  $("fgNeedle").style.left=fg.value+"%";
+}
+function renderChartHead(){
+  var a=ASSETS.filter(function(x){return x.sym===state.selected;})[0];
+  var t=state.tickers[state.selected];
+  $("chartSym").textContent=a.sym+"/USDT";
+  $("chartName").textContent=a.name;
+  $("readingSym").textContent=a.sym;
+  $("chartPrice").textContent=t?fmtPrice(t.price):"—";
+  var chg=$("chartChg");
+  chg.textContent=t?fmtPct(t.chg)+" em 24h":"—";
+  chg.className="mono "+(t?cls(t.chg):"flat");
+}
+function drawChart(){
+  var canvas=$("chart"), candles=state.candles, an=state.chartAnalysis;
+  if(!candles.length) return;
+  var dpr=window.devicePixelRatio||1;
+  var w=canvas.clientWidth, h=canvas.clientHeight;
+  canvas.width=w*dpr; canvas.height=h*dpr;
+  var ctx=canvas.getContext("2d"); ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+  var padR=64, padT=12, volH=Math.round(h*0.16), priceH=h-volH-26;
+  var view=candles.slice(-110);
+  var off=candles.length-view.length;
+  var min=Infinity,max=-Infinity,maxVol=0;
+  view.forEach(function(c){ min=Math.min(min,c.low); max=Math.max(max,c.high); maxVol=Math.max(maxVol,c.volume); });
+  var span=(max-min)||1; min-=span*0.06; max+=span*0.06;
+  var plotW=w-padR-8;
+  var x=function(i){ return 4 + (i+0.5)*(plotW/view.length); };
+  var y=function(p){ return padT + (max-p)/(max-min)*priceH; };
+  ctx.font="11px Inter,system-ui,sans-serif";
+  /* grade + preços */
+  for(var g=0;g<=4;g++){
+    var p=min+(max-min)*g/4, yy=y(p);
+    ctx.strokeStyle="rgba(255,255,255,.06)"; ctx.beginPath(); ctx.moveTo(0,yy); ctx.lineTo(plotW,yy); ctx.stroke();
+    ctx.fillStyle="#67758a"; ctx.fillText(fmtPrice(p).replace("$ ",""),plotW+8,yy+4);
+  }
+  /* suporte / resistência */
+  if(an){
+    [["resistance","rgba(234,57,67,.55)","teto"],["support","rgba(22,199,132,.55)","chão"]].forEach(function(s){
+      var v=an[s[0]]; if(v<min||v>max) return;
+      ctx.strokeStyle=s[1]; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(0,y(v)); ctx.lineTo(plotW,y(v)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle=s[1]; ctx.fillText(s[2],6,y(v)-5);
+    });
+  }
+  /* volume */
+  var bw=Math.max(1,plotW/view.length*0.62);
+  view.forEach(function(c,i){
+    var upC=c.close>=c.open;
+    ctx.fillStyle=upC?"rgba(22,199,132,.45)":"rgba(234,57,67,.45)";
+    var vh=maxVol?c.volume/maxVol*volH:0;
+    ctx.fillRect(x(i)-bw/2,h-22-vh,bw,vh);
+  });
+  /* candles */
+  view.forEach(function(c,i){
+    var upC=c.close>=c.open, col=upC?"#16c784":"#ea3943";
+    ctx.strokeStyle=col; ctx.fillStyle=col;
+    ctx.beginPath(); ctx.moveTo(x(i),y(c.high)); ctx.lineTo(x(i),y(c.low)); ctx.stroke();
+    var top=y(Math.max(c.open,c.close)), bot=y(Math.min(c.open,c.close));
+    ctx.fillRect(x(i)-bw/2,top,bw,Math.max(1,bot-top));
+  });
+  /* EMAs */
+  if(an){
+    [["ema9s","#22d3ee"],["ema21s","#f0b90b"],["ema50s","#8b7cf6"]].forEach(function(e){
+      ctx.strokeStyle=e[1]; ctx.lineWidth=1.6; ctx.beginPath(); var started=false;
+      view.forEach(function(c,i){
+        var v=an[e[0]][off+i]; if(v===null||v===undefined) return;
+        if(!started){ ctx.moveTo(x(i),y(v)); started=true; } else ctx.lineTo(x(i),y(v));
+      });
+      ctx.stroke(); ctx.lineWidth=1;
+    });
+  }
+  /* datas */
+  ctx.fillStyle="#67758a";
+  [0,Math.floor(view.length/2),view.length-1].forEach(function(i){
+    var d=new Date(view[i].t);
+    var label=state.tf==="1d"
+      ? d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})
+      : d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    ctx.fillText(label,Math.min(x(i)-18,plotW-70),h-6);
+  });
+}
+function indCard(k,v,hint){ return '<div class="ind"><div class="k">'+esc(k)+'</div><div class="v mono">'+esc(v)+'</div><div class="hint">'+esc(hint)+"</div></div>"; }
+function renderIndicators(){
+  var an=state.chartAnalysis; if(!an){ $("indicators").innerHTML=""; return; }
+  var rsiHint=an.rsi>=70?"alto: pode estar caro no curto prazo":an.rsi<=30?"baixo: caiu muito, atenção a repique":an.rsi>=55?"forte, compradores mandando":an.rsi<=45?"fraco, vendedores mandando":"neutro";
+  $("indicators").innerHTML=
+    indCard("RSI (14)",Math.round(an.rsi),rsiHint)
+    +indCard("EMA 9 / 21 / 50",fmtPrice(an.ema9),fmtPrice(an.ema21)+" · "+fmtPrice(an.ema50))
+    +indCard("Volume vs média",an.volRatio.toFixed(1).replace(".",",")+"×",an.volRatio>=1.6?"participação alta":an.volRatio<=0.55?"participação baixa":"participação normal")
+    +indCard("Chão (suporte)",fmtPrice(an.support),"menor preço recente")
+    +indCard("Teto (resistência)",fmtPrice(an.resistance),"maior preço recente")
+    +indCard("Força do viés",(an.score>0?"+":"")+an.score,"de -100 (vendedor) a +100 (comprador)");
+}
+function renderReading(){
+  var an=state.chartAnalysis; if(!an) return;
+  var titles={comprador:"Viés comprador",vendedor:"Viés vendedor",neutro:"Viés neutro"};
+  var big=$("biasBig");
+  big.textContent=titles[an.bias];
+  big.className="bias-big "+(an.bias==="comprador"?"up":an.bias==="vendedor"?"down":"flat");
+  $("biasNeedle").style.left=((an.score+100)/2)+"%";
+  $("confidence").textContent="Confiança da leitura: "+an.confidence+" — quanto mais os indicadores concordam entre si, maior a confiança; sinais misturados pedem posição menor ou espera.";
+  $("reasons").innerHTML=an.reasons.map(function(r){
+    return "<li><b>"+esc(r.t)+"</b>"+esc(r.d)+"</li>";
+  }).join("");
+  $("scenarioUp").textContent="Se romper o teto de "+fmtPrice(an.resistance)+" com volume forte, o caminho tende a abrir para novas altas — rompimento sem volume costuma ser armadilha.";
+  $("scenarioDown").textContent="Se perder o chão de "+fmtPrice(an.support)+", a queda tende a acelerar até o próximo suporte. É o ponto que quem está comprado usa para repensar a posição.";
+}
+function renderRankings(){
+  var list=ASSETS.map(function(a){return {a:a,t:state.tickers[a.sym],an:state.analysis[a.sym]};})
+    .filter(function(x){return x.t&&x.an;})
+    .sort(function(x,y){return y.an.score-x.an.score;});
+  if(!list.length) return;
+  var row=function(x,i){
+    var why=x.an.reasons[0]?x.an.reasons[0].t:"";
+    return '<li><span class="pos">'+(i+1)+'</span><span><b>'+esc(x.a.sym)+"</b> "+biasBadge(x.an)
+      +'<span class="why" style="display:block">'+esc(why)+" · RSI "+Math.round(x.an.rsi)+"</span></span>"
+      +'<span class="right"><span class="mono" style="font-weight:700">'+fmtPrice(x.t.price)+'</span>'
+      +'<span class="mono '+cls(x.t.chg)+'" style="display:block;font-size:.85rem">'+fmtPct(x.t.chg)+"</span></span></li>";
+  };
+  $("rankBuy").innerHTML=list.slice(0,4).map(row).join("");
+  $("rankSell").innerHTML=list.slice(-4).reverse().map(row).join("");
+}
+function renderUpdated(){
+  var el=$("updatedAt");
+  if(!state.lastUpdate){ el.textContent="sem conexão com a fonte de preços"; return; }
+  var s=Math.round((Date.now()-state.lastUpdate)/1000);
+  el.textContent="atualizado há "+(s<2?"agora":s+"s")+" · preços Binance";
+}
 
-            </div>
-        </section>
-
-        <!-- TOP 5 ATIVOS PROMISSORES (COM GRÁFICOS E LINKS DE COMPRA) -->
-        <section>
-            <div class="flex items-center gap-2 mb-6">
-                <span class="text-xl">🟢</span>
-                <h2 class="text-lg font-bold text-emerald-400 uppercase tracking-wider">Top 5 Criptomoedas Promissoras (Curto Prazo)</h2>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                
-                <!-- CARD ATIVO 1: SOL -->
-                <div class="glass-card glow-green rounded-2xl overflow-hidden flex flex-col justify-between">
-                    <div class="p-5 border-b border-slate-800/80 flex justify-between items-center bg-slate-900/40">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <h3 class="text-xl font-bold text-white">Solana <span class="text-slate-400 text-sm">($SOL)</span></h3>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">L1 LEADER</span>
-                            </div>
-                            <span class="text-xs font-mono text-slate-400">Ativo Consolidado</span>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-[11px] text-slate-400 block uppercase">Est. Alta 24h</span>
-                            <span class="text-xl font-bold font-mono text-emerald-400">+14.5%</span>
-                        </div>
-                    </div>
-
-                    <!-- Gráfico Real-time -->
-                    <div class="w-full h-72 bg-black/40" id="chart-SOLUSDT"></div>
-                    <script>
-                        new TradingView.widget({
-                            "autosize": true, "symbol": "BINANCE:SOLUSDT", "interval": "60",
-                            "timezone": "America/Sao_Paulo", "theme": "dark", "style": "1", "locale": "br",
-                            "hide_top_toolbar": false, "hide_legend": false, "container_id": "chart-SOLUSDT"
-                        });
-                    </script>
-
-                    <!-- Legenda e Compra -->
-                    <div class="p-5 border-t border-slate-800/80 space-y-4 bg-slate-950/60">
-                        <div class="text-xs text-slate-300 leading-relaxed">
-                            <strong class="text-emerald-400 block mb-1">💡 Fatos de Mercado:</strong>
-                            Volume de transações na rede DEX ultrapassou Ethereum em 24h. Acúmulo de carteiras institucionais apontando suporte forte na faixa atual.
-                        </div>
-                        <div class="flex flex-col sm:flex-row gap-3 items-center justify-between pt-2 border-t border-slate-800/60">
-                            <span class="text-xs text-slate-400">Melhor Taxa / Liquidez: <strong class="text-white">Binance</strong></span>
-                            <a href="https://www.binance.com/pt/trade/SOL_USDT" target="_blank" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition text-center shadow-lg shadow-emerald-500/20">
-                                🛒 Comprar na Binance ↗
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CARD ATIVO 2: NEAR -->
-                <div class="glass-card glow-green rounded-2xl overflow-hidden flex flex-col justify-between">
-                    <div class="p-5 border-b border-slate-800/80 flex justify-between items-center bg-slate-900/40">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <h3 class="text-xl font-bold text-white">NEAR Protocol <span class="text-slate-400 text-sm">($NEAR)</span></h3>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">AI NARRATIVE</span>
-                            </div>
-                            <span class="text-xs font-mono text-slate-400">Ativo Consolidado</span>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-[11px] text-slate-400 block uppercase">Est. Alta 24h</span>
-                            <span class="text-xl font-bold font-mono text-emerald-400">+18.2%</span>
-                        </div>
-                    </div>
-
-                    <div class="w-full h-72 bg-black/40" id="chart-NEARUSDT"></div>
-                    <script>
-                        new TradingView.widget({
-                            "autosize": true, "symbol": "BINANCE:NEARUSDT", "interval": "60",
-                            "timezone": "America/Sao_Paulo", "theme": "dark", "style": "1", "locale": "br",
-                            "hide_top_toolbar": false, "hide_legend": false, "container_id": "chart-NEARUSDT"
-                        });
-                    </script>
-
-                    <div class="p-5 border-t border-slate-800/80 space-y-4 bg-slate-950/60">
-                        <div class="text-xs text-slate-300 leading-relaxed">
-                            <strong class="text-emerald-400 block mb-1">💡 Fatos de Mercado:</strong>
-                            Entrada massiva de capital motivada por anúncios de integração de agentes autônomos de IA. Rompimento de média móvel de 200 períodos no gráfico de 4 horas.
-                        </div>
-                        <div class="flex flex-col sm:flex-row gap-3 items-center justify-between pt-2 border-t border-slate-800/60">
-                            <span class="text-xs text-slate-400">Melhor Taxa / Liquidez: <strong class="text-white">Bybit</strong></span>
-                            <a href="https://www.bybit.com/trade/spot/NEAR/USDT" target="_blank" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition text-center shadow-lg shadow-emerald-500/20">
-                                🛒 Comprar na Bybit ↗
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ALERTA DE RISCO -->
-        <section>
-            <div class="flex items-center gap-2 mb-6">
-                <span class="text-xl">🔴</span>
-                <h2 class="text-lg font-bold text-rose-400 uppercase tracking-wider">Top 5 Alerta de Risco (Risco de Queda / Exaustão)</h2>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                
-                <div class="glass-card glow-red rounded-2xl overflow-hidden flex flex-col justify-between">
-                    <div class="p-5 border-b border-slate-800/80 flex justify-between items-center bg-slate-900/40">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">dogwifhat <span class="text-slate-400 text-sm">($WIF)</span></h3>
-                            <span class="text-xs font-mono text-rose-400">Perda de Suporte</span>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-[11px] text-slate-400 block uppercase">Est. Queda 24h</span>
-                            <span class="text-xl font-bold font-mono text-rose-400">-12.8%</span>
-                        </div>
-                    </div>
-
-                    <div class="w-full h-72 bg-black/40" id="chart-WIFUSDT"></div>
-                    <script>
-                        new TradingView.widget({
-                            "autosize": true, "symbol": "BINANCE:WIFUSDT", "interval": "60",
-                            "timezone": "America/Sao_Paulo", "theme": "dark", "style": "1", "locale": "br",
-                            "container_id": "chart-WIFUSDT"
-                        });
-                    </script>
-
-                    <div class="p-5 border-t border-slate-800/80 bg-slate-950/60 text-xs text-slate-300">
-                        <strong class="text-rose-400 block mb-1">⚠️ Fatos de Mercado:</strong>
-                        Alta liquidação de posições alavancadas em Longs no mercado futuro. Indicador RSI apontando divergência de baixa com redução expressiva do volume de compra.
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
+/* ---------- fluxo ---------- */
+function loadChart(){
+  return loadKlines(state.selected,state.tf,200).then(function(candles){
+    state.candles=candles;
+    var t=state.tickers[state.selected];
+    state.chartAnalysis=analyze(candles,t?t.chg:NaN);
+    if(state.tf==="1h") state.analysis[state.selected]=state.chartAnalysis;
+    drawChart(); renderIndicators(); renderReading(); renderChartHead();
+  });
+}
+function selectAsset(sym){
+  state.selected=sym;
+  renderAssets(); renderChartHead();
+  loadChart().catch(showError);
+}
+function showError(){
+  $("liveDot").className="pulse off";
+  $("updatedAt").textContent="falha ao buscar dados — tentando de novo…";
+}
+function refreshAll(){
+  return loadTickers()
+    .then(function(){ return Promise.all([loadAllAnalysis(),loadFearGreed()]); })
+    .then(function(){
+      $("liveDot").className="pulse";
+      renderTape(); renderAssets(); renderHero(); renderFearGreed(); renderRankings();
+      return loadChart();
+    })
+    .then(renderUpdated)
+    .catch(function(){ showError(); renderUpdated(); });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tf button"),function(btn){
+  btn.addEventListener("click",function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tf button"),function(b){b.classList.remove("active");});
+    btn.classList.add("active");
+    state.tf=btn.getAttribute("data-tf");
+    loadChart().catch(showError);
+  });
+});
+$("refreshBtn").addEventListener("click",refreshAll);
+var resizeTimer=null;
+window.addEventListener("resize",function(){ clearTimeout(resizeTimer); resizeTimer=setTimeout(drawChart,150); });
+refreshAll();
+setInterval(refreshAll,45000);          /* preços + leitura a cada 45s */
+setInterval(renderUpdated,1000);        /* "atualizado há Xs" */
+</script>
 </body>
 </html>
