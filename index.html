@@ -59,6 +59,20 @@ nav a:hover{color:var(--text);background:var(--card2);text-decoration:none}
 .meter-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--faint);font-weight:600}
 .fg-value{font-size:2.6rem;font-weight:800;line-height:1}
 .fg-label{font-weight:700;margin-top:2px}
+.fg-gauge{display:block;width:100%;max-width:280px;margin:2px auto 0}
+.fg-zone{fill:none;stroke-width:17;stroke-linecap:butt;opacity:.32;transition:opacity .6s ease,filter .6s ease}
+.fg-zone.active{opacity:1;animation:fgGlow 2.2s ease-in-out infinite}
+@keyframes fgGlow{0%,100%{filter:drop-shadow(0 0 3px currentColor)}50%{filter:drop-shadow(0 0 11px currentColor)}}
+.fg-tick{fill:var(--faint);font-size:8.5px;font-weight:700;text-anchor:middle}
+.fg-needle{transition:transform 1.3s cubic-bezier(.22,1.4,.36,1);transform-origin:100px 100px}
+.fg-center{text-align:center;margin-top:-34px;position:relative}
+.fg-center .fg-value{font-size:2.9rem;text-shadow:0 4px 22px rgba(0,0,0,.55)}
+@media (prefers-reduced-motion:reduce){
+  .fg-needle{transition:none}
+  .fg-zone.active{animation:none;filter:drop-shadow(0 0 6px currentColor)}
+  .tape-track,.pulse{animation:none}
+  html{scroll-behavior:auto}
+}
 .movers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .movers h3{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .movers li{list-style:none;display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.06);font-size:.92rem}
@@ -160,10 +174,28 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:v
     </div>
     <div class="card">
       <h2>Medo &amp; Ganância</h2>
-      <div class="fg-value mono" id="fgValue">—</div>
-      <div class="fg-label" id="fgLabel">carregando…</div>
-      <div class="meter" role="img" aria-label="Medidor de medo e ganância"><div class="needle" id="fgNeedle" style="left:50%"></div></div>
-      <div class="meter-labels"><span>Medo extremo</span><span>Neutro</span><span>Ganância extrema</span></div>
+      <svg class="fg-gauge" id="fgGauge" viewBox="0 0 200 118" role="img" aria-label="Medidor de medo e ganância: carregando">
+        <path class="fg-zone" data-zone="0" style="color:#ea3943" stroke="#ea3943" d="M18 100 A82 82 0 0 1 42 42"/>
+        <path class="fg-zone" data-zone="1" style="color:#f97316" stroke="#f97316" d="M42 42 A82 82 0 0 1 87.2 19"/>
+        <path class="fg-zone" data-zone="2" style="color:#eab308" stroke="#eab308" d="M87.2 19 A82 82 0 0 1 112.8 19"/>
+        <path class="fg-zone" data-zone="3" style="color:#84cc16" stroke="#84cc16" d="M112.8 19 A82 82 0 0 1 158 42"/>
+        <path class="fg-zone" data-zone="4" style="color:#16c784" stroke="#16c784" d="M158 42 A82 82 0 0 1 182 100"/>
+        <text class="fg-tick" x="16" y="114">0</text>
+        <text class="fg-tick" x="34" y="38">25</text>
+        <text class="fg-tick" x="100" y="12">50</text>
+        <text class="fg-tick" x="166" y="38">75</text>
+        <text class="fg-tick" x="184" y="114">100</text>
+        <g class="fg-needle" id="fgNeedle">
+          <path d="M100 100 L96.5 100 L100 30 L103.5 100 Z" fill="#f2f5f9"/>
+        </g>
+        <circle cx="100" cy="100" r="8" fill="#f2f5f9"/>
+        <circle cx="100" cy="100" r="3.5" fill="#0b0f16"/>
+      </svg>
+      <div class="fg-center">
+        <div class="fg-value mono" id="fgValue">—</div>
+        <div class="fg-label" id="fgLabel">carregando…</div>
+      </div>
+      <div class="meter-labels" style="margin-top:8px"><span>Medo extremo</span><span>Neutro</span><span>Ganância extrema</span></div>
       <p style="color:var(--muted);font-size:.85rem;margin-top:10px">O humor geral de quem investe em cripto. Medo extremo costuma acompanhar quedas fortes; ganância extrema, euforia — os dois pedem cautela.</p>
     </div>
     <div class="card">
@@ -518,12 +550,42 @@ function renderHero(){
   $("topLosers").innerHTML=sorted.slice(-3).reverse().map(li).join("");
 }
 var FG_PT={"Extreme Fear":"Medo extremo","Fear":"Medo","Neutral":"Neutro","Greed":"Ganância","Extreme Greed":"Ganância extrema"};
+var fgDisplayed=null, fgAnim=null;
+function fgZone(v){return v<25?0:(v<45?1:(v<=55?2:(v<75?3:4)));}
 function renderFearGreed(){
-  var fg=state.fearGreed; if(!fg) return;
-  $("fgValue").textContent=fg.value;
-  $("fgLabel").textContent=FG_PT[fg.label]||fg.label;
-  $("fgLabel").className="fg-label "+(fg.value>=55?"up":(fg.value<=45?"down":"flat"));
-  $("fgNeedle").style.left=fg.value+"%";
+  var fg=state.fearGreed;
+  var gauge=$("fgGauge");
+  if(!fg||isNaN(fg.value)){
+    $("fgValue").textContent="—";
+    $("fgLabel").textContent="indisponível agora — tentando de novo";
+    $("fgLabel").className="fg-label flat";
+    if(gauge) gauge.setAttribute("aria-label","Medidor de medo e ganância: indisponível agora");
+    return;
+  }
+  var v=Math.max(0,Math.min(100,fg.value));
+  var label=FG_PT[fg.label]||fg.label;
+  $("fgLabel").textContent=label;
+  $("fgLabel").className="fg-label "+(v>=55?"up":(v<=45?"down":"flat"));
+  if(gauge){
+    gauge.setAttribute("aria-label","Medidor de medo e ganância: "+v+" de 100, "+label);
+    var zones=gauge.querySelectorAll(".fg-zone"), z=fgZone(v);
+    for(var i=0;i<zones.length;i++) zones[i].classList.toggle("active",i===z);
+  }
+  $("fgNeedle").style.transform="rotate("+(-90+v*1.8)+"deg)";
+  /* número contando até o valor */
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(fgAnim) cancelAnimationFrame(fgAnim);
+  if(reduced||fgDisplayed===v){fgDisplayed=v;$("fgValue").textContent=v;return;}
+  var from=(fgDisplayed===null?0:fgDisplayed), start=null, dur=1300;
+  var step=function(ts){
+    if(!start) start=ts;
+    var p=Math.min(1,(ts-start)/dur), e=1-Math.pow(1-p,3);
+    var cur=Math.round(from+(v-from)*e);
+    $("fgValue").textContent=cur;
+    if(p<1) fgAnim=requestAnimationFrame(step);
+    else{fgDisplayed=v;fgAnim=null;}
+  };
+  fgAnim=requestAnimationFrame(step);
 }
 function renderChartHead(){
   var a=ASSETS.filter(function(x){return x.sym===state.selected;})[0];
