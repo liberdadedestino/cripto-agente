@@ -166,6 +166,31 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:v
 @media(max-width:1020px){.hero{grid-template-columns:1fr 1fr}.hero-bias{grid-column:1/-1}.grid{grid-template-columns:1fr}.reading{grid-template-columns:1fr}}
 @media(max-width:640px){.hero{grid-template-columns:1fr}.rank-grid,.scenarios,.movers{grid-template-columns:1fr}canvas#chart{height:300px}nav{display:none}}
 @media(prefers-reduced-motion:reduce){.tape-track{animation:none}.pulse{animation:none}}
+
+/* --- RadarCripto 2.0: painéis profissionais --- */
+table.mtx{width:100%;border-collapse:collapse;font-size:.9rem}
+table.mtx th{color:var(--muted);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.mtx td{padding:9px 10px;border-bottom:1px dashed rgba(255,255,255,.06)}
+table.mtx tr:last-child td{border-bottom:none}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:800}
+.pill.alta{background:rgba(22,199,132,.15);color:var(--green)}
+.pill.baixa{background:rgba(234,57,67,.15);color:#ff7a82}
+.pill.neutra,.pill.lateral{background:rgba(154,167,184,.16);color:var(--muted)}
+.pill.tendencia{background:rgba(240,185,11,.16);color:var(--gold)}
+.pill.transicao{background:rgba(34,211,238,.14);color:var(--cyan)}
+.big-num{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.risk-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.risk-form label{font-size:.78rem;color:var(--muted);font-weight:700;display:block}
+.risk-form input{width:100%;margin-top:5px;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 12px;font:inherit;font-weight:700}
+.risk-out{margin-top:14px;background:rgba(240,185,11,.07);border:1px solid rgba(240,185,11,.3);border-radius:14px;padding:14px;font-size:.94rem}
+.bar-row{display:grid;grid-template-columns:52px 1fr 92px;gap:10px;align-items:center;padding:6px 0;font-size:.9rem}
+.bar-track{height:10px;background:rgba(255,255,255,.06);border-radius:999px;position:relative;overflow:hidden}
+.bar-fill{position:absolute;top:0;bottom:0;border-radius:999px}
+canvas#equity{width:100%;height:150px;display:block;margin-top:10px}
+.ohlc-legend{font-size:.8rem;color:var(--muted);min-height:1.2em;margin-top:6px}
+.zoom-btns{display:flex;gap:6px}
+@media(max-width:640px){table.mtx{font-size:.82rem}table.mtx th,table.mtx td{padding:7px 6px}}
 </style>
 </head>
 <body>
@@ -184,7 +209,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:v
 <circle cx="14" cy="50" r="5" fill="#F2F5F9"/>
 <circle cx="42" cy="26" r="5.5" fill="#16C784" stroke="#07090D" stroke-width="2.5"/></svg><span class="word">Radar<b>Cripto</b><small>O mercado no seu radar</small></span></div>
     <nav aria-label="Seções">
-      <a href="#mercado">Mercado</a><a href="#leitura">Leitura</a><a href="#rankings">Oportunidades</a>
+      <a href="#mercado">Mercado</a><a href="#leitura">Leitura</a><a href="#radar">Radar MTF</a><a href="#derivativos">Derivativos</a><a href="#historico">Histórico</a><a href="#rankings">Oportunidades</a>
       <a href="#garimpo">Garimpo</a><a href="#guia">Como ler</a>
     </nav>
     <div class="live"><span class="pulse" id="liveDot" aria-hidden="true"></span><span id="updatedAt">conectando…</span></div>
@@ -256,13 +281,21 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:v
             <div class="mono" id="chartChg" style="font-weight:700;text-align:right">—</div>
           </div>
           <div class="tf" role="group" aria-label="Período do gráfico">
+            <button type="button" data-tf="5m">5m</button>
             <button type="button" data-tf="15m">15m</button>
             <button type="button" data-tf="1h" class="active">1h</button>
             <button type="button" data-tf="4h">4h</button>
             <button type="button" data-tf="1d">1d</button>
           </div>
         </div>
-        <canvas id="chart" aria-label="Gráfico de candles do ativo selecionado"></canvas>
+        <canvas id="chart" aria-label="Gráfico de candles do ativo selecionado. Passe o dedo ou o mouse para ver os valores; role para dar zoom."></canvas>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <div class="ohlc-legend mono" id="ohlcLegend">Passe sobre o gráfico para inspecionar um candle · role/pinçe para zoom</div>
+          <div class="zoom-btns" style="margin-left:auto">
+            <button class="btn" id="zoomOut" type="button" aria-label="Afastar gráfico">−</button>
+            <button class="btn" id="zoomIn" type="button" aria-label="Aproximar gráfico">+</button>
+          </div>
+        </div>
         <div class="legend">
           <span><i style="background:#22d3ee"></i>EMA 9 (curta)</span>
           <span><i style="background:#f0b90b"></i>EMA 21 (média)</span>
@@ -293,6 +326,62 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:v
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <section id="radar">
+    <h2 class="section-title">Radar multi-timeframe — BTC</h2>
+    <p class="section-sub">Cinco relógios ao mesmo tempo: o <b>diário + 4h</b> mandam na direção, o 1h confirma e o 15m/5m dão o gatilho. O robô só registra sinal <b>a favor da tendência maior</b> — contra ela, fica de fora. O <b>regime</b> (ADX + largura de Bollinger) muda a lógica: em tendência, continuação; em lateral, reversão à média nas bordas.</p>
+    <div class="card">
+      <div style="overflow-x:auto"><table class="mtx" aria-label="Matriz multi-timeframe do BTC">
+        <thead><tr><th>Tempo</th><th>Tendência</th><th>Regime</th><th>ADX</th><th>RSI</th><th>Bollinger</th><th>Preço vs EMA21</th></tr></thead>
+        <tbody id="mtfBody"><tr><td colspan="7">Lendo os cinco tempos…</td></tr></tbody>
+      </table></div>
+      <div class="indicators" id="radarCards"></div>
+      <p class="score-ring" id="radarVerdict">Veredito do radar: carregando…</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Calculadora de risco — posição por risco de 1%</h2>
+      <p style="color:var(--muted);font-size:.92rem">Informe sua banca e a distância até o stop: o tamanho da posição sai de modo que, se o stop bater, você perde só o risco escolhido. Stop sempre, sem alavancagem, e pausa automática se perder 3% no dia.</p>
+      <div class="risk-form">
+        <div><label for="riskBank">Banca (US$)</label><input id="riskBank" type="number" min="10" step="10" value="1000"></div>
+        <div><label for="riskPct">Risco por sinal (%)</label><input id="riskPct" type="number" min="0.1" max="5" step="0.1" value="1"></div>
+        <div><label for="riskEntry">Entrada (US$)</label><input id="riskEntry" type="number" min="0" step="any" placeholder="preço do BTC"></div>
+        <div><label for="riskStop">Stop (US$)</label><input id="riskStop" type="number" min="0" step="any" placeholder="ex.: suporte"></div>
+      </div>
+      <div class="risk-out mono" id="riskOut">Preencha entrada e stop para dimensionar a posição.</div>
+    </div>
+  </section>
+
+  <section id="derivativos">
+    <h2 class="section-title">Derivativos, dominância e força relativa</h2>
+    <p class="section-sub">O que os contratos futuros estão dizendo (funding, open interest e liquidações públicas da OKX/Binance), quanto do mercado é só Bitcoin e quais alts estão mais fortes que ele. Funding extremo = multidão de um lado só, e multidão costuma ser liquidada.</p>
+    <div class="panel-grid">
+      <div class="card"><h2>Funding rate (BTC perp)</h2><div class="big-num mono" id="fundingVal">—</div><p class="score-ring" id="fundingHint">carregando…</p></div>
+      <div class="card"><h2>Open interest (BTC perp)</h2><div class="big-num mono" id="oiVal">—</div><p class="score-ring">Total de contratos abertos. Subindo junto com o preço = convicção; subindo contra = briga.</p></div>
+      <div class="card"><h2>Liquidações na última hora</h2><div class="big-num mono" id="liqVal">—</div><p class="score-ring" id="liqHint">carregando…</p></div>
+      <div class="card"><h2>Dominância do BTC</h2><div class="big-num mono" id="domVal">—</div><p class="score-ring" id="domHint">carregando…</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Força relativa das alts vs BTC (7 dias)</h2>
+      <div id="rsBars"><p class="score-ring">Calculando…</p></div>
+      <p class="score-ring">Barra verde = alt rendeu mais que o BTC na semana (em pontos percentuais); vermelha = rendeu menos. Força relativa ajuda a escolher onde olhar — não é promessa de que continue.</p>
+    </div>
+  </section>
+
+  <section id="historico">
+    <h2 class="section-title">Histórico e performance dos sinais</h2>
+    <p class="section-sub">Todo sinal do robô fica registrado em <span class="mono">sinais.json</span> no repositório, com entrada, stop, alvo e resultado em <b>R</b> (1R = o risco de 1% da banca). Aqui entra o placar real, inclusive as perdas — e o backtest em histórico, que é simulação do passado e não garante o futuro.</p>
+    <div class="panel-grid" id="perfCards"></div>
+    <div class="card" style="margin-top:16px">
+      <h2>Curva de capital dos sinais encerrados (em R)</h2>
+      <canvas id="equity" aria-label="Curva de capital acumulada dos sinais encerrados"></canvas>
+      <p class="score-ring" id="equityHint">Carregando registro…</p>
+    </div>
+    <div class="rank-grid" style="margin-top:16px">
+      <div class="card"><h2>Backtest em histórico (1h)</h2><div id="backtestBox"><p class="score-ring">Carregando…</p></div></div>
+      <div class="card"><h2>Últimos sinais registrados</h2><div id="signalsBox"><p class="score-ring">Carregando…</p></div></div>
     </div>
   </section>
 
@@ -389,10 +478,113 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:v
 <line x1="14" y1="50" x2="47" y2="17" stroke="#F0B90B" stroke-width="4" stroke-linecap="round"/>
 <circle cx="14" cy="50" r="5" fill="#F2F5F9"/>
 <circle cx="42" cy="26" r="5.5" fill="#16C784" stroke="#07090D" stroke-width="2.5"/></svg><span>Radar<b>Cripto</b> · O mercado no seu radar</span></span>
-    <span>Dados ao vivo: Binance (data-api.binance.vision) e Alternative.me (Fear &amp; Greed). Preços em USDT.</span>
+    <span>Dados ao vivo: Binance (data-api.binance.vision), OKX pública (derivativos), CoinGecko (dominância) e Alternative.me (Fear &amp; Greed). Preços em USDT.</span>
     <span>Leitura por indicadores — não é recomendação de investimento.</span>
   </footer>
 </div>
+<!-- RadarCripto — módulo de memecoins (painel do dashboard)
+     Cole esta seção no index.html antes de </main> (ou onde preferir).
+     Informativo apenas: sem compra automática, sem promessa de lucro.
+     Fonte: GeckoTerminal (API pública). Falha = mensagem honesta. -->
+<section id="memecoins">
+  <h2 class="section-title">🛰️ Radar de memecoins</h2>
+  <p class="section-sub">Pools em alta agora, com filtros anti-rug: liquidez mínima de US$ 50 mil,
+  relação volume/liquidez, idade do par e selo de risco. <b>É monitoramento, não recomendação</b> —
+  memecoin é o segmento mais arriscado do cripto e a maioria dos lançamentos vai a zero.
+  O robô <b>não compra</b> nada aqui.</p>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2 style="margin:0">Em alta com liquidez real</h2>
+      <span class="mono" id="memeUpdated" style="color:var(--muted,#8b93a7);font-size:.85rem">carregando…</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:.92rem" aria-label="Memecoins em alta">
+        <thead><tr style="text-align:left;color:var(--muted,#8b93a7)">
+          <th style="padding:8px 6px">#</th><th>Token</th><th>Rede</th><th>Liquidez</th>
+          <th>Vol. 24h</th><th>Vol/Liq</th><th>24h</th><th>Idade</th><th>Risco</th>
+        </tr></thead>
+        <tbody id="memeBody"><tr><td colspan="9" style="padding:10px 6px">Lendo os pools em alta…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="score-ring" id="memeHint">Selo MENOR* é relativo: em memecoin, o risco é sempre alto.
+    Volume muitas vezes maior que a liquidez sugere manipulação; par recém-criado é o rug clássico.</p>
+  </div>
+</section>
+<script>
+(function(){
+  var EXCLUIR={ETH:1,SOL:1,BTC:1,WBTC:1,USDT:1,USDC:1,DAI:1,BNB:1,WETH:1,WSOL:1,MATIC:1,POL:1,AVAX:1,LINK:1,XRP:1,ADA:1,DOGE:1,SHIB:1};
+  var LIQ_MIN=50000;
+  function f(v){var n=parseFloat(v);return isNaN(n)?0:n;}
+  function usd(v){return 'US$ '+(v>=1e6?(v/1e6).toFixed(2)+' mi':v>=1e3?(v/1e3).toFixed(0)+' mil':v.toFixed(0));}
+  function idade(iso){if(!iso)return null;var h=(Date.now()-new Date(iso).getTime())/36e5;return h<0?0:h;}
+  function risco(p){
+    var r=0,m=[],ratio=p.liq?p.vol/p.liq:999;
+    if(p.liq<LIQ_MIN){r+=35;m.push('liquidez fina');}else if(p.liq<150000){r+=18;m.push('liquidez modesta');}else if(p.liq<500000){r+=8;}
+    if(ratio>25){r+=30;m.push('volume '+ratio.toFixed(0)+'x a liquidez');}else if(ratio>10){r+=18;m.push('volume '+ratio.toFixed(1)+'x a liquidez');}else if(ratio>5){r+=8;}
+    if(p.idadeH===null){r+=10;}else if(p.idadeH<1){r+=30;m.push('par <1h');}else if(p.idadeH<24){r+=20;m.push('par <24h');}else if(p.idadeH<168){r+=10;m.push('par <7d');}
+    if(p.fdv&&p.liq&&p.fdv/p.liq>50){r+=15;m.push('FDV sem lastro');}
+    if(Math.abs(p.chg24)>500){r+=15;m.push('variação extrema');}else if(Math.abs(p.chg24)>200){r+=8;}
+    if(p.traders&&p.traders<100){r+=12;m.push('poucos traders');}
+    r=Math.min(100,r);
+    return {score:r,selo:r>=65?'EXTREMO':r>=45?'ALTO':r>=25?'MODERADO':'MENOR*',motivos:m};
+  }
+  function cor(selo){return selo==='EXTREMO'?'#EA3943':selo==='ALTO'?'#F0B90B':selo==='MODERADO'?'#22D3EE':'#16C784';}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function render(pools){
+    var body=document.getElementById('memeBody');
+    if(!pools.length){body.innerHTML='<tr><td colspan="9" style="padding:10px 6px">Nenhum pool passou nos filtros agora. Isso também é informação: fique de fora.</td></tr>';return;}
+    body.innerHTML=pools.map(function(p,i){
+      var idTxt=p.idadeH===null?'?':p.idadeH<48?p.idadeH.toFixed(0)+'h':(p.idadeH/24).toFixed(0)+'d';
+      var chg=(p.chg24>=0?'+':'')+p.chg24.toFixed(1)+'%';
+      return '<tr style="border-top:1px solid rgba(255,255,255,.07)">'
+        +'<td style="padding:8px 6px">'+(i+1)+'</td>'
+        +'<td><a href="'+esc(p.url)+'" target="_blank" rel="noopener" style="color:#F0B90B;font-weight:700;text-decoration:none">$'+esc(p.simbolo)+'</a>'
+        +(p.motivos.length?'<div style="color:var(--muted,#8b93a7);font-size:.78rem">⚠️ '+esc(p.motivos.join('; '))+'</div>':'')+'</td>'
+        +'<td>'+esc(p.rede)+'</td><td class="mono">'+usd(p.liq)+'</td><td class="mono">'+usd(p.vol)+'</td>'
+        +'<td class="mono">'+(p.liq?(p.vol/p.liq).toFixed(2)+'x':'—')+'</td>'
+        +'<td class="mono" style="color:'+(p.chg24>=0?'#16C784':'#EA3943')+';font-weight:700">'+chg+'</td>'
+        +'<td>'+idTxt+'</td>'
+        +'<td><span style="border:1px solid '+cor(p.selo)+';color:'+cor(p.selo)+';border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:800;white-space:nowrap">'
+        +p.selo+' '+p.score+'</span></td></tr>';
+    }).join('');
+  }
+  function carregar(){
+    var urls=[1,2,3].map(function(p){return 'https://api.geckoterminal.com/api/v2/networks/trending_pools?page='+p;});
+    Promise.all(urls.map(function(u){return fetch(u,{headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}))
+    .then(function(pages){
+      var vistos={},pools=[];
+      pages.forEach(function(pg){(pg.data||[]).forEach(function(item){
+        var a=item.attributes||{},nome=(a.name||'').trim();
+        var simbolo=nome.split('/')[0].trim().toUpperCase().replace(/^\$+/,'');
+        if(!simbolo||EXCLUIR[simbolo])return;
+        var rede=(((item.relationships||{}).network||{}).data||{}).id||'?';
+        var chave=rede+'_'+a.address; if(vistos[chave])return; vistos[chave]=1;
+        var tx=((a.transactions||{}).h24)||{};
+        var p={simbolo:simbolo,rede:rede,liq:f(a.reserve_in_usd),
+          vol:f((a.volume_usd||{}).h24),chg24:f((a.price_change_percentage||{}).h24),
+          fdv:f(a.fdv_usd)||null,idadeH:idade(a.pool_created_at),
+          traders:tx.unique_traders||0,
+          url:'https://www.geckoterminal.com/'+rede+'/pools/'+(a.address||'')};
+        var r=risco(p); p.score=r.score; p.selo=r.selo; p.motivos=r.motivos;
+        p.qualidade=Math.log10(Math.max(p.liq,1))*20+Math.log10(Math.max(p.traders,1))*10
+          +Math.min((p.idadeH||0)/24,30)-p.score*0.8;
+        pools.push(p);
+      });});
+      pools=pools.filter(function(p){return p.liq>=LIQ_MIN;})
+                 .sort(function(a,b){return b.qualidade-a.qualidade;}).slice(0,12);
+      render(pools);
+      document.getElementById('memeUpdated').textContent='atualizado '+new Date().toLocaleTimeString('pt-BR');
+    })
+    .catch(function(){
+      document.getElementById('memeBody').innerHTML='<tr><td colspan="9" style="padding:10px 6px">Fonte de memecoins indisponível no momento — nenhum número inventado. Tente atualizar.</td></tr>';
+      document.getElementById('memeUpdated').textContent='indisponível';
+    });
+  }
+  carregar();
+  setInterval(carregar,120000);
+})();
+</script>
+
 <script>
 "use strict";
 /* RadarCripto — dados ao vivo de APIs públicas sem chave.
@@ -411,7 +603,7 @@ var ASSETS = [
   {sym:"LINK", name:"Chainlink", color:"#2a5ada"},
   {sym:"POL",  name:"Polygon",   color:"#8247e5"}
 ];
-var state = { selected:"BTC", tf:"1h", tickers:{}, analysis:{}, fearGreed:null, lastUpdate:0, candles:[] };
+var state = { selected:"BTC", tf:"1h", tickers:{}, analysis:{}, fearGreed:null, lastUpdate:0, candles:[], viewCount:110, hover:null, mtf:null, deriv:null, dom:null, rs:null, sinais:null, domAt:0, sinaisAt:0 };
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -649,7 +841,7 @@ function drawChart(){
   canvas.width=w*dpr; canvas.height=h*dpr;
   var ctx=canvas.getContext("2d"); ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
   var padR=64, padT=12, volH=Math.round(h*0.16), priceH=h-volH-26;
-  var view=candles.slice(-110);
+  var view=candles.slice(-Math.min(state.viewCount,candles.length));
   var off=candles.length-view.length;
   var min=Infinity,max=-Infinity,maxVol=0;
   view.forEach(function(c){ min=Math.min(min,c.low); max=Math.max(max,c.high); maxVol=Math.max(maxVol,c.volume); });
@@ -699,6 +891,15 @@ function drawChart(){
       ctx.stroke(); ctx.lineWidth=1;
     });
   }
+  /* crosshair */
+  if(state.hover!==null && state.hover>=0 && state.hover<view.length){
+    var hx=x(state.hover);
+    ctx.strokeStyle="rgba(240,185,11,.65)"; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(hx,padT); ctx.lineTo(hx,h-22); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle="#f0b90b"; ctx.beginPath();
+    ctx.arc(hx,y(view[state.hover].close),4,0,Math.PI*2); ctx.fill();
+  }
+  state._chartGeom={plotW:plotW,count:view.length,off:off};
   /* datas */
   ctx.fillStyle="#67758a";
   [0,Math.floor(view.length/2),view.length-1].forEach(function(i){
@@ -798,8 +999,367 @@ Array.prototype.forEach.call(document.querySelectorAll(".tf button"),function(bt
 $("refreshBtn").addEventListener("click",refreshAll);
 var resizeTimer=null;
 window.addEventListener("resize",function(){ clearTimeout(resizeTimer); resizeTimer=setTimeout(drawChart,150); });
+
+/* ---------- RadarCripto 2.0: MTF, regime, derivativos, histórico ---------- */
+function atrLast(candles,period){
+  period=period||14; if(candles.length<=period) return null;
+  var trs=[],i;
+  for(i=1;i<candles.length;i++){
+    var c=candles[i],pc=candles[i-1].close;
+    trs.push(Math.max(c.high-c.low,Math.abs(c.high-pc),Math.abs(c.low-pc)));
+  }
+  var atual=0; for(i=0;i<period;i++) atual+=trs[i]; atual/=period;
+  for(i=period;i<trs.length;i++) atual=(atual*(period-1)+trs[i])/period;
+  return atual;
+}
+function adxLast(candles,period){
+  period=period||14; var n=candles.length;
+  if(n<period*2+1) return null;
+  var trs=[],pdm=[],mdm=[],i;
+  for(i=1;i<n;i++){
+    var c=candles[i],p=candles[i-1];
+    trs.push(Math.max(c.high-c.low,Math.abs(c.high-p.close),Math.abs(c.low-p.close)));
+    var up=c.high-p.high, down=p.low-c.low;
+    pdm.push(up>down&&up>0?up:0); mdm.push(down>up&&down>0?down:0);
+  }
+  function suav(v){ var a=0,j; for(j=0;j<period;j++)a+=v[j]; var out=[a];
+    for(j=period;j<v.length;j++){ a=a-a/period+v[j]; out.push(a);} return out; }
+  var str=suav(trs),sp=suav(pdm),sm=suav(mdm),dxs=[];
+  for(i=0;i<str.length;i++){
+    if(!str[i]){dxs.push(0);continue;}
+    var pdi=100*sp[i]/str[i],mdi=100*sm[i]/str[i];
+    dxs.push(pdi+mdi?100*Math.abs(pdi-mdi)/(pdi+mdi):0);
+  }
+  if(dxs.length<period) return null;
+  var atual=0; for(i=0;i<period;i++)atual+=dxs[i]; atual/=period;
+  for(i=period;i<dxs.length;i++) atual=(atual*(period-1)+dxs[i])/period;
+  return atual;
+}
+function bollingerInfo(closes){
+  var period=20; if(closes.length<period+5) return null;
+  var larguras=[],i,j;
+  for(i=period-1;i<closes.length;i++){
+    var jan=closes.slice(i-period+1,i+1);
+    var media=jan.reduce(function(a,b){return a+b;},0)/period;
+    var dp=Math.sqrt(jan.reduce(function(a,b){return a+(b-media)*(b-media);},0)/period);
+    larguras.push(media?4*dp/media*100:0);
+  }
+  var atual=larguras[larguras.length-1];
+  var pct=100*larguras.filter(function(l){return l<=atual;}).length/larguras.length;
+  return {largura:atual,percentil:pct};
+}
+function tfReading(candles){
+  var closes=candles.map(function(c){return c.close;});
+  var preco=closes[closes.length-1];
+  var e21=emaSeries(closes,21),e50=emaSeries(closes,50);
+  var ema21=e21[e21.length-1],ema50=e50[e50.length-1];
+  var rsiArr=rsiSeries(closes,14),rsi=rsiArr[rsiArr.length-1];
+  var adx=adxLast(candles),bb=bollingerInfo(closes);
+  var tendencia=(ema21&&ema50)?(preco>ema21&&ema21>ema50?"alta":(preco<ema21&&ema21<ema50?"baixa":"neutra")):"neutra";
+  var regime=adx===null?"indefinido":(adx>=25?"tendência":(adx<=20?"lateral":"transição"));
+  if(bb&&bb.percentil<=20&&regime==="transição") regime="lateral (compressão)";
+  return {preco:preco,tendencia:tendencia,regime:regime,adx:adx,rsi:rsi,ema21:ema21,ema50:ema50,
+    atr:atrLast(candles),bb:bb,vsEma21:ema21?(preco/ema21-1)*100:null};
+}
+function srPivots(candles){
+  var rec=candles.slice(-120),preco=candles[candles.length-1].close,topos=[],fundos=[],janela=5,i,j;
+  for(i=janela;i<rec.length-janela;i++){
+    var isTop=true,isBot=true;
+    for(j=i-janela;j<=i+janela;j++){
+      if(rec[j].high>rec[i].high)isTop=false;
+      if(rec[j].low<rec[i].low)isBot=false;
+    }
+    if(isTop)topos.push(rec[i].high);
+    if(isBot)fundos.push(rec[i].low);
+  }
+  function perto(niveis,acima){
+    var cand=niveis.filter(function(x){return acima?x>preco*1.0005:x<preco*0.9995;});
+    if(!cand.length)return null;
+    var nivel=acima?Math.min.apply(null,cand):Math.max.apply(null,cand);
+    var toques=niveis.filter(function(x){return Math.abs(x-nivel)/nivel<=0.003;}).length;
+    return {preco:nivel,toques:toques,dist:(nivel/preco-1)*100};
+  }
+  return {resistencia:perto(topos,true),suporte:perto(fundos,false)};
+}
+function vwapDia(candles){
+  var agora=new Date();
+  var inicio=Date.UTC(agora.getUTCFullYear(),agora.getUTCMonth(),agora.getUTCDate());
+  var doDia=candles.filter(function(c){return c.t>=inicio;});
+  var base=doDia.length>=4?doDia:candles.slice(-96);
+  var num=0,den=0;
+  base.forEach(function(c){ var tp=(c.high+c.low+c.close)/3; num+=tp*c.volume; den+=c.volume; });
+  return den?num/den:null;
+}
+function retesteInfo(candles,sr){
+  if(candles.length<30)return null;
+  var preco=candles[candles.length-1].close,rec=candles.slice(-24);
+  function testa(nivel,alta){
+    if(!nivel)return false;
+    var rompeu=rec.slice(0,-3).some(function(c){return alta?c.close>nivel*1.002:c.close<nivel*0.998;});
+    var retestou=rec.slice(-6).some(function(c){return alta?c.low<=nivel*1.003:c.high>=nivel*0.997;});
+    return rompeu&&retestou&&(alta?preco>nivel:preco<nivel);
+  }
+  if(sr.suporte&&testa(sr.suporte.preco,true))return "rompimento de alta + reteste em "+fmtPrice(sr.suporte.preco);
+  if(sr.resistencia&&testa(sr.resistencia.preco,false))return "rompimento de baixa + reteste em "+fmtPrice(sr.resistencia.preco);
+  return null;
+}
+var TFS=["5m","15m","1h","4h","1d"];
+function loadMTF(){
+  return Promise.all(TFS.map(function(tf){
+    return loadKlines("BTC",tf,300).then(function(c){return {tf:tf,candles:c,r:tfReading(c)};});
+  })).then(function(rows){
+    var mtf={}; rows.forEach(function(x){mtf[x.tf]=x;});
+    state.mtf=mtf; renderMTF();
+  }).catch(function(){});
+}
+function pill(txt){
+  var cls=txt.indexOf("tend")===0?"tendencia":txt.indexOf("lateral")===0?"lateral":txt.indexOf("trans")===0?"transicao":txt;
+  return '<span class="pill '+cls+'">'+esc(txt)+'</span>';
+}
+function renderMTF(){
+  if(!state.mtf)return;
+  $("mtfBody").innerHTML=TFS.map(function(tf){
+    var r=state.mtf[tf].r;
+    return "<tr><td><b>"+tf+"</b></td><td>"+pill(r.tendencia)+"</td><td>"+pill(r.regime)+"</td>"
+      +'<td class="mono">'+(r.adx===null?"—":Math.round(r.adx))+"</td>"
+      +'<td class="mono">'+(r.rsi===null?"—":Math.round(r.rsi))+"</td>"
+      +'<td class="mono">'+(r.bb?r.bb.largura.toFixed(1).replace(".",",")+"% (p"+Math.round(r.bb.percentil)+")":"—")+"</td>"
+      +'<td class="mono '+cls(r.vsEma21||0)+'">'+(r.vsEma21===null?"—":fmtPct(r.vsEma21))+"</td></tr>";
+  }).join("");
+  var h1=state.mtf["1h"],sr=srPivots(h1.candles),vwap=vwapDia(state.mtf["15m"].candles);
+  var ret=retesteInfo(h1.candles,sr);
+  $("radarCards").innerHTML=
+    indCard("Suporte (pivô)",sr.suporte?fmtPrice(sr.suporte.preco):"—",sr.suporte?sr.suporte.toques+" toques · "+fmtPct(sr.suporte.dist):"sem pivô próximo")
+    +indCard("Resistência (pivô)",sr.resistencia?fmtPrice(sr.resistencia.preco):"—",sr.resistencia?sr.resistencia.toques+" toques · "+fmtPct(sr.resistencia.dist):"sem pivô próximo")
+    +indCard("VWAP do dia",vwap?fmtPrice(vwap):"—",vwap?(h1.r.preco>vwap?"preço acima: compradores mandando hoje":"preço abaixo: vendedores mandando hoje"):"")
+    +indCard("ATR 1h",h1.r.atr?fmtPrice(h1.r.atr):"—","volatilidade típica de 1h; stop de referência = 1,5× ATR")
+    +indCard("Rompimento + reteste",ret?"detectado":"não",ret||"nenhum reteste confirmado nas últimas 24h");
+  var maiorAlta=state.mtf["1d"].r.tendencia==="alta"&&state.mtf["4h"].r.tendencia==="alta";
+  var maiorBaixa=state.mtf["1d"].r.tendencia==="baixa"&&state.mtf["4h"].r.tendencia==="baixa";
+  $("radarVerdict").textContent="Veredito do radar: "+(maiorAlta
+    ?"tendência maior de ALTA (diário+4h alinhados) — o robô só procura sinais long, de preferência em pullback na EMA21/VWAP ou rompimento+reteste."
+    :maiorBaixa
+    ?"tendência maior de BAIXA (diário+4h alinhados) — o robô só procura sinais short, sem comprar contra a maré."
+    :"tendência maior SEM alinhamento (diário e 4h discordam) — o robô fica de fora; operar aqui é apostar contra um dos relógios grandes.")
+    +" Regime 1h: "+h1.r.regime+".";
+  var entry=$("riskEntry");
+  if(entry&&!entry.value)entry.value=Math.round(h1.r.preco);
+  if($("riskStop")&&!$("riskStop").value&&sr.suporte)$("riskStop").value=Math.round(sr.suporte.preco);
+  renderRisk();
+}
+function renderRisk(){
+  var banca=parseFloat($("riskBank").value),pct=parseFloat($("riskPct").value);
+  var entrada=parseFloat($("riskEntry").value),stop=parseFloat($("riskStop").value);
+  var out=$("riskOut");
+  if(!(banca>0&&pct>0&&entrada>0&&stop>0&&entrada!==stop)){
+    out.textContent="Preencha entrada e stop (diferentes) para dimensionar a posição.";return;
+  }
+  var dist=Math.abs(entrada-stop),riscoUsd=banca*pct/100,qtd=riscoUsd/dist,nocional=qtd*entrada;
+  var cap="";
+  if(nocional>banca){qtd=banca/entrada;nocional=banca;riscoUsd=qtd*dist;cap=" (limitado à banca: spot, sem alavancagem)";}
+  out.textContent="Posição: "+qtd.toFixed(6)+" BTC ≈ US$ "+nocional.toLocaleString("pt-BR",{maximumFractionDigits:2})
+    +" · se o stop bater, perde ≈ US$ "+riscoUsd.toLocaleString("pt-BR",{maximumFractionDigits:2})
+    +" ("+(riscoUsd/banca*100).toFixed(2).replace(".",",")+"% da banca)"+cap
+    +" · alvo 1,5R em "+fmtPrice(entrada+(entrada>stop?1:-1)*1.5*dist)+".";
+}
+["riskBank","riskPct","riskEntry","riskStop"].forEach(function(id){
+  var el=$(id); if(el)el.addEventListener("input",renderRisk);
+});
+function loadDerivatives(){
+  var funding=null,oi=null,liq=null,fonte=null;
+  var okxF=fetchJSON("https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP")
+    .then(function(j){funding=parseFloat(j.data[0].fundingRate)*100;fonte="OKX";}).catch(function(){});
+  var okxOi=fetchJSON("https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP")
+    .then(function(j){oi=parseFloat(j.data[0].oiUsd);fonte=fonte||"OKX";}).catch(function(){});
+  var okxLiq=fetchJSON("https://www.okx.com/api/v5/public/liquidation-orders?instType=SWAP&uly=BTC-USDT&state=filled&limit=100")
+    .then(function(j){
+      var agora=Date.now(),longs=0,shorts=0,n=0;
+      (j.data||[]).forEach(function(g){(g.details||[]).forEach(function(d){
+        if(agora-(+d.ts)>3600000)return;
+        var v=parseFloat(d.sz)*0.01*parseFloat(d.bkPx);
+        if(d.posSide==="long")longs+=v;else if(d.posSide==="short")shorts+=v;
+        n++;
+      });});
+      liq={longs:longs,shorts:shorts,n:n};fonte=fonte||"OKX";
+    }).catch(function(){});
+  return Promise.all([okxF,okxOi,okxLiq]).then(function(){
+    state.deriv={funding:funding,oi:oi,liq:liq,fonte:fonte};renderDerivatives();
+  });
+}
+function fmtUsdMi(v){
+  if(v===null||v===undefined||!isFinite(v))return "indisponível";
+  if(Math.abs(v)>=1e9)return "US$ "+(v/1e9).toFixed(2).replace(".",",")+" bi";
+  if(Math.abs(v)>=1e6)return "US$ "+(v/1e6).toFixed(2).replace(".",",")+" mi";
+  return "US$ "+v.toLocaleString("pt-BR",{maximumFractionDigits:0});
+}
+function renderDerivatives(){
+  var d=state.deriv; if(!d)return;
+  $("fundingVal").textContent=d.funding===null?"indisponível":d.funding.toFixed(3).replace(".",",")+"%";
+  $("fundingVal").className="big-num mono "+(d.funding===null?"flat":Math.abs(d.funding)>=0.05?"down":"up");
+  $("fundingHint").textContent=d.funding===null
+    ?"Fonte pública sem resposta nesta leitura — sem número inventado."
+    :(Math.abs(d.funding)>=0.05
+      ?"EXTREMO: multidão de um lado só ("+(d.funding>0?"longs lotados":"shorts lotados")+"). O robô bloqueia sinal a favor da multidão. ("+d.fonte+")"
+      :"Saudável: sem multidão extrema de um lado. ("+d.fonte+")");
+  $("oiVal").textContent=fmtUsdMi(d.oi);
+  if(d.liq){
+    $("liqVal").textContent=fmtUsdMi(d.liq.longs+d.liq.shorts);
+    $("liqHint").textContent="Longs liquidados "+fmtUsdMi(d.liq.longs)+" · shorts "+fmtUsdMi(d.liq.shorts)
+      +" ("+d.liq.n+" eventos, "+d.fonte+"). Cascata de liquidação acelera o movimento — e costuma marcar exaustão.";
+  }else{
+    $("liqVal").textContent="indisponível";
+    $("liqHint").textContent="Fonte pública sem resposta nesta leitura.";
+  }
+}
+function loadDominanceRS(){
+  var jobs=[];
+  if(Date.now()-state.domAt>300000){
+    jobs.push(fetchJSON("https://api.coingecko.com/api/v3/global").then(function(j){
+      state.dom={btc:j.data.market_cap_percentage.btc,eth:j.data.market_cap_percentage.eth,
+        mcap24h:j.data.market_cap_change_percentage_24h_usd};
+      state.domAt=Date.now();
+    }).catch(function(){}));
+  }
+  jobs.push(loadKlines("BTC","1d",60).then(function(btc){
+    function ret(c,n){return c.length>n?(c[c.length-1].close/c[c.length-1-n].close-1)*100:null;}
+    var b7=ret(btc,7);
+    return Promise.all(ASSETS.slice(1).map(function(a){
+      return loadKlines(a.sym,"1d",60).then(function(c){
+        var r7=ret(c,7);
+        return {sym:a.sym,vs:(r7!==null&&b7!==null)?r7-b7:null};
+      }).catch(function(){return {sym:a.sym,vs:null};});
+    })).then(function(rows){
+      rows.sort(function(x,y){return (y.vs===null?-999:y.vs)-(x.vs===null?-999:x.vs);});
+      state.rs=rows;
+    });
+  }).catch(function(){}));
+  return Promise.all(jobs).then(renderDominanceRS);
+}
+function renderDominanceRS(){
+  if(state.dom){
+    $("domVal").textContent=state.dom.btc.toFixed(1).replace(".",",")+"%";
+    $("domHint").textContent="ETH "+state.dom.eth.toFixed(1).replace(".",",")+"% · mercado total "
+      +(state.dom.mcap24h>=0?"+":"")+state.dom.mcap24h.toFixed(2).replace(".",",")+"% em 24h (CoinGecko). "
+      +(state.dom.btc>=55?"Dominância alta: dinheiro concentrado no BTC, alts sofrem.":"Dominância moderada: espaço para alts respirarem quando o BTC anda de lado.");
+  }
+  if(state.rs){
+    var max=Math.max.apply(null,state.rs.map(function(r){return Math.abs(r.vs||0);}).concat([1]));
+    $("rsBars").innerHTML=state.rs.map(function(r){
+      if(r.vs===null)return '<div class="bar-row"><b>'+esc(r.sym)+'</b><span class="score-ring">sem dados</span><span></span></div>';
+      var w=Math.abs(r.vs)/max*50;
+      var left=r.vs>=0?50:50-w;
+      var cor=r.vs>=0?"var(--green)":"var(--red)";
+      return '<div class="bar-row"><b>'+esc(r.sym)+'</b><div class="bar-track">'
+        +'<div class="bar-fill" style="left:'+left+'%;width:'+w+'%;background:'+cor+'"></div></div>'
+        +'<span class="mono '+cls(r.vs)+'" style="text-align:right">'+(r.vs>=0?"+":"")+r.vs.toFixed(1).replace(".",",")+" pp</span></div>";
+    }).join("");
+  }
+}
+function loadSinais(){
+  if(Date.now()-state.sinaisAt<300000&&state.sinais)return Promise.resolve();
+  return fetch("sinais.json",{cache:"no-store"}).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
+  }).then(function(j){state.sinais=j;state.sinaisAt=Date.now();renderHistorico();})
+  .catch(function(){
+    $("equityHint").textContent="Registro de sinais ainda não publicado (sinais.json) — o robô cria na próxima execução horária.";
+    $("perfCards").innerHTML='<div class="card"><h2>Registro</h2><div class="big-num">—</div><p class="score-ring">Aguardando a primeira execução do robô com o registro.</p></div>';
+  });
+}
+function renderHistorico(){
+  var reg=state.sinais; if(!reg)return;
+  var st=reg.estatisticas||{},bt=reg.backtest||{};
+  function card(k,v,hint){return '<div class="card"><h2>'+esc(k)+'</h2><div class="big-num mono">'+esc(v)+'</div><p class="score-ring">'+esc(hint)+"</p></div>";}
+  $("perfCards").innerHTML=
+    card("Sinais encerrados",String(st.encerrados||0),(st.abertos||0)+" abertos agora · "+(st.sinais_total||0)+" no total")
+    +card("Taxa de acerto",st.taxa_acerto_pct===null||st.taxa_acerto_pct===undefined?"—":String(st.taxa_acerto_pct).replace(".",",")+"%","dos sinais encerrados")
+    +card("Resultado acumulado",String(st.resultado_total_r||0).replace(".",",")+"R","1R = risco de 1% da banca por sinal")
+    +card("Expectativa / sinal",st.expectativa_r===null||st.expectativa_r===undefined?"—":String(st.expectativa_r).replace(".",",")+"R","média por sinal encerrado, já com custos")
+    +card("Drawdown máximo",String(st.drawdown_max_r||0).replace(".",",")+"R","maior queda da curva de capital")
+    +card("Hoje",String(st.resultado_hoje_r||0).replace(".",",")+"R",
+      reg.estado&&reg.estado.sinais_pausados_hoje?"limite de perda diária atingido — sinais pausados":"limite diário: -3R pausa os sinais");
+  /* curva de capital */
+  var curva=(st.curva_capital_r||[]).map(function(p){return p.capital_r;});
+  var canvas=$("equity");
+  if(curva.length){
+    var dpr=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
+    canvas.width=w*dpr;canvas.height=h*dpr;
+    var ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+    var min=Math.min.apply(null,curva.concat([0])),max=Math.max.apply(null,curva.concat([0]));
+    var span=(max-min)||1;min-=span*0.1;max+=span*0.1;
+    var X=function(i){return 8+i*(w-16)/Math.max(1,curva.length-1);};
+    var Y=function(v){return 10+(max-v)/(max-min)*(h-24);};
+    ctx.strokeStyle="rgba(255,255,255,.18)";ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle="#f0b90b";ctx.lineWidth=2.2;ctx.beginPath();
+    curva.forEach(function(v,i){if(i===0)ctx.moveTo(X(i),Y(v));else ctx.lineTo(X(i),Y(v));});
+    ctx.stroke();
+    ctx.fillStyle="#22d3ee";ctx.beginPath();
+    ctx.arc(X(curva.length-1),Y(curva[curva.length-1]),4,0,Math.PI*2);ctx.fill();
+    $("equityHint").textContent="Capital acumulado em R ao fim de cada sinal encerrado. Linha tracejada = zero. Atualizado pelo robô de hora em hora.";
+  }else{
+    $("equityHint").textContent="Nenhum sinal encerrado ainda — a curva aparece quando os primeiros sinais fecharem (alvo, stop ou 72h).";
+  }
+  $("backtestBox").innerHTML=bt.trades!==undefined
+    ?'<table class="mtx"><tbody>'
+     +"<tr><td>Período</td><td class='mono'>"+esc(String(bt.periodo_dias))+" dias ("+esc(bt.timeframe||"")+')</td></tr>'
+     +"<tr><td>Trades simulados</td><td class='mono'>"+esc(String(bt.trades))+"</td></tr>"
+     +"<tr><td>Taxa de acerto</td><td class='mono'>"+esc(String(bt.taxa_acerto_pct))+"%</td></tr>"
+     +"<tr><td>Resultado</td><td class='mono'>"+esc(String(bt.resultado_total_r))+"R</td></tr>"
+     +"<tr><td>Expectativa</td><td class='mono'>"+esc(String(bt.expectativa_r))+"R/trade</td></tr>"
+     +"<tr><td>Profit factor</td><td class='mono'>"+esc(String(bt.profit_factor))+"</td></tr>"
+     +"<tr><td>Drawdown máximo</td><td class='mono'>"+esc(String(bt.drawdown_max_r))+"R</td></tr>"
+     +"</tbody></table><p class='score-ring'>Custos incluídos: "+esc(bt.custos||"")+". "+esc(bt.aviso||"")+"</p>"
+    :'<p class="score-ring">Backtest ainda não registrado.</p>';
+  var sinais=(reg.sinais||[]).slice(-8).reverse();
+  $("signalsBox").innerHTML=sinais.length
+    ?'<table class="mtx"><thead><tr><th>Quando</th><th>Direção</th><th>Entrada</th><th>Status</th><th>Resultado</th></tr></thead><tbody>'
+     +sinais.map(function(s){
+       var quando=new Date(s.aberto_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+       var res=s.status==="encerrado"?(s.resultado_r>0?"+":"")+String(s.resultado_r).replace(".",",")+"R ("+esc(s.motivo_saida||"")+")":"aberto";
+       return "<tr><td class='mono'>"+quando+"</td><td>"+pill(s.direcao==="long"?"alta":"baixa")+" "+esc(s.direcao)+"</td>"
+         +"<td class='mono'>"+fmtPrice(s.entrada)+"</td><td>"+esc(s.status)+"</td>"
+         +"<td class='mono "+(s.resultado_r>0?"up":s.resultado_r<0?"down":"flat")+"'>"+res+"</td></tr>";
+     }).join("")+"</tbody></table>"
+    :'<p class="score-ring">Nenhum sinal registrado ainda. O robô só registra quando a tendência maior alinha e o gatilho aparece — ficar de fora também é decisão.</p>';
+}
+/* crosshair + zoom do gráfico principal */
+(function(){
+  var canvas=$("chart");
+  function posicao(ev){
+    var rect=canvas.getBoundingClientRect();
+    var x=(ev.touches?ev.touches[0].clientX:ev.clientX)-rect.left;
+    var g=state._chartGeom; if(!g)return;
+    var i=Math.floor(x/(g.plotW/g.count));
+    i=Math.max(0,Math.min(g.count-1,i));
+    state.hover=i;
+    var c=state.candles[g.off+i];
+    if(c){
+      var d=new Date(c.t);
+      $("ohlcLegend").textContent=d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})
+        +" · A "+fmtPrice(c.open)+" · Máx "+fmtPrice(c.high)+" · Mín "+fmtPrice(c.low)+" · F "+fmtPrice(c.close)
+        +" · Vol "+c.volume.toLocaleString("pt-BR",{maximumFractionDigits:1});
+    }
+    drawChart();
+  }
+  canvas.addEventListener("mousemove",posicao);
+  canvas.addEventListener("touchmove",posicao,{passive:true});
+  canvas.addEventListener("mouseleave",function(){state.hover=null;drawChart();});
+  canvas.addEventListener("wheel",function(ev){
+    ev.preventDefault();
+    state.viewCount=Math.max(30,Math.min(200,Math.round(state.viewCount*(ev.deltaY>0?1.15:0.87))));
+    state.hover=null;drawChart();
+  },{passive:false});
+  $("zoomIn").addEventListener("click",function(){state.viewCount=Math.max(30,Math.round(state.viewCount*0.75));drawChart();});
+  $("zoomOut").addEventListener("click",function(){state.viewCount=Math.min(200,Math.round(state.viewCount*1.33));drawChart();});
+})();
+function refreshRadar(){
+  return Promise.all([loadMTF(),loadDerivatives(),loadDominanceRS(),loadSinais()]);
+}
+
 refreshAll();
-setInterval(refreshAll,45000);          /* preços + leitura a cada 45s */
+refreshRadar();
+setInterval(refreshAll,45000);
+setInterval(refreshRadar,90000);          /* preços + leitura a cada 45s */
 setInterval(renderUpdated,1000);        /* "atualizado há Xs" */
 </script>
 </body>
