@@ -3,14 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RadarCripto — leitura do mercado em tempo real</title>
-<meta name="description" content="Dashboard do RadarCripto: preços ao vivo, gráficos, leitura do momento em linguagem simples, oportunidades, cautela e garimpo de airdrops. Não é recomendação de investimento.">
+<title>RadarCripto — O mercado no seu radar</title>
+<meta name="description" content="RadarCripto: preços ao vivo, gráficos e leitura do momento em linguagem simples — oportunidades, cautela e garimpo de airdrops. O mercado no seu radar. Não é recomendação de investimento.">
+<meta name="theme-color" content="#07090D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RadarCripto">
+<meta property="og:title" content="RadarCripto — O mercado no seu radar">
+<meta property="og:description" content="Preços ao vivo, leitura do momento em linguagem simples, Medo &amp; Ganância e garimpo de airdrops. Sem promessa de lucro.">
+<meta property="og:url" content="https://liberdadedestino.github.io/cripto-agente/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22RadarCripto%22%3E%3Ctitle%3ERadarCripto%20%E2%80%94%20s%C3%ADmbolo%3C%2Ftitle%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sweeps%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F0B90B%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F0B90B%22%20stop-opacity%3D%22.55%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22arcs%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322D3EE%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F0B90B%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307090D%22%2F%3E%3Cpath%20d%3D%22M14%2050%20L14%208%20A42%2042%200%200%201%2043.7%2020.3%20Z%22%20fill%3D%22url%28%23sweeps%29%22%20opacity%3D%22.5%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url%28%23arcs%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M14%2038%20A12%2012%200%200%201%2026%2050%22%2F%3E%3Cpath%20d%3D%22M14%2027%20A23%2023%200%200%201%2037%2050%22%20opacity%3D%22.75%22%2F%3E%3Cpath%20d%3D%22M14%2016%20A34%2034%200%200%201%2048%2050%22%20opacity%3D%22.5%22%2F%3E%3C%2Fg%3E%3Cline%20x1%3D%2214%22%20y1%3D%2250%22%20x2%3D%2247%22%20y2%3D%2217%22%20stroke%3D%22%23F0B90B%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22%23F2F5F9%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2226%22%20r%3D%225.5%22%20fill%3D%22%2316C784%22%20stroke%3D%22%2307090D%22%20stroke-width%3D%222.5%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07090d; --bg2:#0b0f16; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
   --line:rgba(255,255,255,.09); --text:#f2f5f9; --muted:#9aa7b8; --faint:#67758a;
   --green:#16c784; --red:#ea3943; --gold:#f0b90b; --cyan:#22d3ee; --violet:#8b7cf6;
   --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
+  --brand-gold:#f0b90b; --brand-cyan:#22d3ee; --brand-night:#07090d;
+  --font-display:Sora,Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -29,9 +42,16 @@ button{font:inherit;cursor:pointer}
 .up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
 header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,13,.82);border-bottom:1px solid var(--line)}
 .header-in{max-width:1280px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
-.logo .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),#b8860b);color:#111;font-size:1.05rem;box-shadow:0 6px 18px rgba(240,185,11,.35)}
-.logo small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:800;font-size:1.28rem;letter-spacing:-.03em;line-height:1}
+.logo .mark{width:42px;height:42px;flex:none;filter:drop-shadow(0 6px 16px rgba(240,185,11,.28))}
+.logo .word b{color:var(--brand-gold);font-weight:800}
+.logo small{display:block;font-family:Inter,system-ui,sans-serif;font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.22em;text-transform:uppercase;margin-top:4px}
+.hero-bias{position:relative;overflow:hidden}
+.hero-bias::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;border:2px solid rgba(34,211,238,.16);box-shadow:0 0 0 34px rgba(34,211,238,.045),0 0 0 72px rgba(240,185,11,.04);pointer-events:none}
+.hero-bias .big,.section-title,.bot-cta .big{font-family:var(--font-display)}
+.brand-sign{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-weight:800;color:var(--text)}
+.brand-sign svg{width:26px;height:26px}
+.brand-sign b{color:var(--brand-gold)}
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav a{color:var(--muted);font-size:.85rem;font-weight:600;padding:7px 11px;border-radius:999px}
 nav a:hover{color:var(--text);background:var(--card2);text-decoration:none}
@@ -151,7 +171,18 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:v
 <body>
 <header>
   <div class="header-in">
-    <div class="logo"><span class="dot" aria-hidden="true">◉</span><span>RadarCripto<small>leitura do mercado ao vivo</small></span></div>
+    <div class="logo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sweeph" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#F0B90B" stop-opacity="0"/>
+<stop offset="1" stop-color="#F0B90B" stop-opacity=".55"/></linearGradient>
+<linearGradient id="arch" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#F0B90B"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b0f16" stroke="rgba(255,255,255,.12)"/><path d="M14 50 L14 8 A42 42 0 0 1 43.7 20.3 Z" fill="url(#sweeph)" opacity=".5"/>
+<g fill="none" stroke="url(#arch)" stroke-width="4" stroke-linecap="round">
+<path d="M14 38 A12 12 0 0 1 26 50"/>
+<path d="M14 27 A23 23 0 0 1 37 50" opacity=".75"/>
+<path d="M14 16 A34 34 0 0 1 48 50" opacity=".5"/></g>
+<line x1="14" y1="50" x2="47" y2="17" stroke="#F0B90B" stroke-width="4" stroke-linecap="round"/>
+<circle cx="14" cy="50" r="5" fill="#F2F5F9"/>
+<circle cx="42" cy="26" r="5.5" fill="#16C784" stroke="#07090D" stroke-width="2.5"/></svg><span class="word">Radar<b>Cripto</b><small>O mercado no seu radar</small></span></div>
     <nav aria-label="Seções">
       <a href="#mercado">Mercado</a><a href="#leitura">Leitura</a><a href="#rankings">Oportunidades</a>
       <a href="#garimpo">Garimpo</a><a href="#guia">Como ler</a>
@@ -338,7 +369,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:v
   <section>
     <div class="card bot-cta">
       <div>
-        <div class="big">RadarCripto no seu Telegram 📡</div>
+        <div class="big">Radar<b style="color:var(--brand-gold)">Cripto</b> no seu Telegram</div>
         <p>O bot <b>@MeuRadarCriptoBot</b> analisa o BTC de hora em hora (RSI, médias, volume e Medo &amp; Ganância) e manda o alerta direto no Telegram. Esta página é o painel; o bot é o vigia.</p>
       </div>
       <a class="btn" href="https://t.me/MeuRadarCriptoBot" target="_blank" rel="noopener noreferrer" style="margin-left:auto">Abrir o bot ↗</a>
@@ -346,6 +377,18 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:v
   </section>
 
   <footer>
+    <span class="brand-sign"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sweepf" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#F0B90B" stop-opacity="0"/>
+<stop offset="1" stop-color="#F0B90B" stop-opacity=".55"/></linearGradient>
+<linearGradient id="arcf" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#F0B90B"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b0f16" stroke="rgba(255,255,255,.12)"/><path d="M14 50 L14 8 A42 42 0 0 1 43.7 20.3 Z" fill="url(#sweepf)" opacity=".5"/>
+<g fill="none" stroke="url(#arcf)" stroke-width="4" stroke-linecap="round">
+<path d="M14 38 A12 12 0 0 1 26 50"/>
+<path d="M14 27 A23 23 0 0 1 37 50" opacity=".75"/>
+<path d="M14 16 A34 34 0 0 1 48 50" opacity=".5"/></g>
+<line x1="14" y1="50" x2="47" y2="17" stroke="#F0B90B" stroke-width="4" stroke-linecap="round"/>
+<circle cx="14" cy="50" r="5" fill="#F2F5F9"/>
+<circle cx="42" cy="26" r="5.5" fill="#16C784" stroke="#07090D" stroke-width="2.5"/></svg><span>Radar<b>Cripto</b> · O mercado no seu radar</span></span>
     <span>Dados ao vivo: Binance (data-api.binance.vision) e Alternative.me (Fear &amp; Greed). Preços em USDT.</span>
     <span>Leitura por indicadores — não é recomendação de investimento.</span>
   </footer>

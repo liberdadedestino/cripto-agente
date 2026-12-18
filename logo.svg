@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" role="img" aria-label="RadarCripto — O mercado no seu radar">
+<title>RadarCripto — O mercado no seu radar</title>
+<defs><linearGradient id="sweepd" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#F0B90B" stop-opacity="0"/>
+<stop offset="1" stop-color="#F0B90B" stop-opacity=".55"/></linearGradient>
+<linearGradient id="arcd" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#F0B90B"/></linearGradient></defs>
+<rect width="80" height="80" rx="18" fill="#07090D"/>
+<g transform="translate(8,8)"><path d="M14 50 L14 8 A42 42 0 0 1 43.7 20.3 Z" fill="url(#sweepd)" opacity=".5"/>
+<g fill="none" stroke="url(#arcd)" stroke-width="4" stroke-linecap="round">
+<path d="M14 38 A12 12 0 0 1 26 50"/>
+<path d="M14 27 A23 23 0 0 1 37 50" opacity=".75"/>
+<path d="M14 16 A34 34 0 0 1 48 50" opacity=".5"/></g>
+<line x1="14" y1="50" x2="47" y2="17" stroke="#F0B90B" stroke-width="4" stroke-linecap="round"/>
+<circle cx="14" cy="50" r="5" fill="#F2F5F9"/>
+<circle cx="42" cy="26" r="5.5" fill="#16C784" stroke="#07090D" stroke-width="2.5"/></g>
+<text x="96" y="42" font-family="Sora,Inter,system-ui,sans-serif" font-size="30" font-weight="800" letter-spacing="-1" fill="#F2F5F9">Radar<tspan fill="#F0B90B">Cripto</tspan></text>
+<text x="97" y="64" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="600" letter-spacing="2.4" fill="#9AA7B8">O MERCADO NO SEU RADAR</text>
+</svg>
