@@ -1,6 +1,8 @@
 # Cripto Agente
 
-Bot que analisa BTC/USDT (candles 5m da Binance: RSI, EMA, ATR, volume/"baleia" e índice Fear & Greed) e envia um alerta por hora no Telegram, com stop/take sugeridos pelo ATR. Dashboard estático em GitHub Pages (`index.html`, widgets TradingView). Worker no Render (`render.yaml`).
+Bot que analisa BTC/USDT (candles 5m da Binance: RSI, EMA, ATR, volume/"baleia" e índice Fear & Greed) e envia um alerta por hora no Telegram, com stop/take sugeridos pelo ATR. Dashboard estático em GitHub Pages (`index.html`, widgets TradingView). Roda grátis no **GitHub Actions** (`.github/workflows/radar-cripto.yml`, de hora em hora, modo `--once`); `render.yaml` ficou como alternativa paga.
+
+> Fonte de klines: `data-api.binance.vision` (mirror público oficial, sem bloqueio geográfico), com fallback para `api.binance.com`. A API principal retorna HTTP 451 em runners dos EUA (GitHub Actions), o que já causou uma execução verde sem enviar alerta. Por isso o código valida as respostas e **qualquer falha sai com código 1** (execução vermelha), inclusive se o Telegram recusar o envio.
 
 ## ⚠️ Segurança: token comprometido
 
@@ -12,10 +14,10 @@ Uma versão antiga deste repositório tinha o token do bot do Telegram escrito d
 2. Envie `/mybots`, escolha o bot do cripto-agente.
 3. Toque em **API Token** → **Revoke current token** (ou envie `/revoke` e escolha o bot). Isso invalida o token exposto na hora.
 4. Gere um token novo (`/token`, escolha o bot) e **não cole em chat, código ou commit**.
-5. No Render, abra o serviço `cripto-bot-telegram` → **Environment** e cadastre:
+5. No GitHub, abra o repositório → **Settings → Secrets and variables → Actions** e cadastre:
    - `TELEGRAM_BOT_TOKEN` = token novo
    - `TELEGRAM_CHAT_ID` = id do chat que recebe os alertas
-6. Só então publique esta versão corrigida (o código lê tudo do ambiente) e faça deploy no Render.
+6. Só então publique esta versão corrigida (o código lê tudo do ambiente). O workflow roda de hora em hora e pode ser disparado manualmente em **Actions → RadarCripto → Run workflow**.
 
 ## Rodar localmente
 

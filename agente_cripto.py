@@ -5,7 +5,7 @@ TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
 if __name__ == "__main__" and (not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID):
-    print("Defina TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID no ambiente (Render > Environment). Nada foi enviado.")
+    print("Defina TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID no ambiente (secrets do GitHub Actions). Nada foi enviado.", file=sys.stderr)
     sys.exit(1)
 
 import asyncio
@@ -24,9 +24,34 @@ def obter_fear_and_greed():
     except:
         return "N/A"
 
+# data-api.binance.vision é o mirror público oficial da Binance para dados de
+# mercado, sem bloqueio geográfico (api.binance.com retorna 451 em runners
+# dos EUA, ex.: GitHub Actions). api.binance.com fica como fallback.
+FONTES_KLINES = ["https://data-api.binance.vision", "https://api.binance.com"]
+MIN_CANDLES = 51  # EMA(50) + margem; RSI(14)/ATR(14) precisam de menos
+
 def obter_dados_klines(symbol="BTCUSDT", interval="5m", limit=100):
-    url = f"https://api.binance.com/api/v3/klines?symbol={symbol}&interval={interval}&limit={limit}"
-    data = requests.get(url, timeout=15).json()
+    erros = []
+    data = None
+    for base in FONTES_KLINES:
+        try:
+            resp = requests.get(f"{base}/api/v3/klines",
+                                params={"symbol": symbol, "interval": interval, "limit": limit},
+                                timeout=15)
+            if resp.status_code != 200:
+                erros.append(f"{base}: HTTP {resp.status_code}")
+                continue
+            payload = resp.json()
+            if not isinstance(payload, list) or len(payload) < MIN_CANDLES:
+                erros.append(f"{base}: resposta inesperada ({type(payload).__name__}, "
+                             f"{len(payload) if isinstance(payload, list) else 'sem candles'})")
+                continue
+            data = payload
+            break
+        except Exception as e:
+            erros.append(f"{base}: {e}")
+    if data is None:
+        raise RuntimeError("Sem klines válidos de nenhuma fonte: " + "; ".join(erros))
     df = pd.DataFrame(data, columns=['time', 'open', 'high', 'low', 'close', 'volume', '_', '_', '_', '_', '_', '_'])
     df['close'] = df['close'].astype(float)
     df['high'] = df['high'].astype(float)
@@ -42,6 +67,9 @@ def analisar_mercado(symbol="BTCUSDT"):
     df['ema200'] = ta.trend.ema_indicator(df['close'], window=50)
     df['atr'] = ta.volatility.average_true_range(df['high'], df['low'], df['close'], window=14)
     
+    if df[['rsi', 'ema200', 'atr']].iloc[-1].isna().any():
+        raise RuntimeError(f"Indicadores não calcularam (candles insuficientes: {len(df)})")
+
     preco_atual = df['close'].iloc[-1]
     rsi_atual = df['rsi'].iloc[-1]
     atr_atual = df['atr'].iloc[-1]
@@ -72,11 +100,12 @@ def analisar_mercado(symbol="BTCUSDT"):
     }
 
 async def disparar_telegram():
-    try:
-        dados = analisar_mercado("BTCUSDT")
-        sentimento = obter_fear_and_greed()
-        
-        mensagem = f"""
+    # Sem try/except genérico: qualquer falha sobe e o processo sai != 0,
+    # para o GitHub Actions ficar vermelho em vez de verde sem enviar.
+    dados = analisar_mercado("BTCUSDT")
+    sentimento = obter_fear_and_greed()
+
+    mensagem = f"""
 🚀 <b>AGENTE CRIPTO PRO - ANALISE DAY TRADE</b> 🚀
 
 📌 <b>BTC/USDT:</b> ${dados['preco']:,.2f}
@@ -93,25 +122,39 @@ async def disparar_telegram():
 
 🌐 <a href="https://liberdadedestino.github.io/cripto-agente/">Acessar Dashboard Pro</a>
 """
-        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-        payload = {
-            "chat_id": TELEGRAM_CHAT_ID,
-            "text": mensagem,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": True
-        }
-        requests.post(url, json=payload, timeout=15)
-        print("Alerta enviado com sucesso!")
-    except Exception as e:
-        print(f"Erro ao disparar alerta: {e}")
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    payload = {
+        "chat_id": TELEGRAM_CHAT_ID,
+        "text": mensagem,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True
+    }
+    resp = requests.post(url, json=payload, timeout=15)
+    try:
+        resultado = resp.json()
+    except ValueError:
+        resultado = {}
+    if resp.status_code != 200 or not resultado.get("ok"):
+        # Só código/descrição do erro; nunca token nem chat id.
+        raise RuntimeError(f"Telegram recusou o envio: HTTP {resp.status_code} "
+                           f"{resultado.get('description', '')}".strip())
+    print("Alerta enviado com sucesso!")
 
 if __name__ == "__main__":
-    import sys
     if "--once" in sys.argv:
-        # Modo agendado (GitHub Actions): roda uma vez e sai
-        asyncio.run(disparar_telegram())
+        # Modo agendado (GitHub Actions): roda uma vez e sai.
+        # Falha (sem variáveis, sem dados, Telegram recusou) => exit 1,
+        # para a execução ficar vermelha em vez de verde sem enviar.
+        try:
+            asyncio.run(disparar_telegram())
+        except Exception as e:
+            print(f"Erro ao disparar alerta: {e}", file=sys.stderr)
+            sys.exit(1)
     else:
         while True:
-            asyncio.run(disparar_telegram())
+            try:
+                asyncio.run(disparar_telegram())
+            except Exception as e:
+                print(f"Erro ao disparar alerta: {e}", file=sys.stderr)
             # Aguarda 3600 segundos (1 hora) antes do próximo disparo
             time.sleep(3600)
