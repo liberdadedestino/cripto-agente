@@ -1,15 +1,15 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-19T01:11:36.010911+00:00",
+ "atualizado_em": "2026-12-19T07:45:26.830937+00:00",
  "sinais": [],
  "backtest": {
   "periodo_dias": 41.6,
   "timeframe": "1h (tendência maior 4h)",
-  "trades": 11,
-  "taxa_acerto_pct": 63.6,
-  "resultado_total_r": 3.55,
-  "expectativa_r": 0.323,
-  "profit_factor": 1.74,
+  "trades": 10,
+  "taxa_acerto_pct": 60.0,
+  "resultado_total_r": 2.45,
+  "expectativa_r": 0.245,
+  "profit_factor": 1.51,
   "drawdown_max_r": 2.42,
   "custos": "taxa 0,10% + slippage 0,05% por lado",
   "ultimos_trades": [
@@ -84,7 +84,7 @@
     "motivo_saida": "stop"
    }
   ],
-  "executado_em": "2026-12-19T01:11:36.010819+00:00",
+  "executado_em": "2026-12-19T07:45:26.830831+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -100,8 +100,8 @@
   "curva_capital_r": []
  },
  "estado": {
-  "preco_btc": 46306.15,
-  "regime_1h": "transição",
+  "preco_btc": 47085.16,
+  "regime_1h": "tendência",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "banca_referencia_usd": 1000.0,
