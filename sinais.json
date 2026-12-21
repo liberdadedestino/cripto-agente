@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-20T21:28:15.036947+00:00",
+ "atualizado_em": "2026-12-21T01:09:32.226368+00:00",
  "sinais": [],
  "backtest": {
   "periodo_dias": 41.6,
@@ -84,7 +84,7 @@
     "motivo_saida": "stop"
    }
   ],
-  "executado_em": "2026-12-20T21:28:15.036851+00:00",
+  "executado_em": "2026-12-21T01:09:32.226278+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -100,9 +100,9 @@
   "curva_capital_r": []
  },
  "estado": {
-  "preco_btc": 46688.76,
+  "preco_btc": 45880.84,
   "regime_1h": "lateral",
-  "tendencia_maior": "sem alinhamento",
+  "tendencia_maior": "baixa",
   "sinais_pausados_hoje": false,
   "banca_referencia_usd": 1000.0,
   "risco_por_sinal_pct": 1.0,
