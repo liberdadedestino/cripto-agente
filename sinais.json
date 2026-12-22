@@ -1,14 +1,14 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-22T16:38:57.939464+00:00",
+ "atualizado_em": "2026-12-22T21:52:46.092518+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
    "ativo": "BTC/USDT",
    "direcao": "short",
-   "status": "aberto",
+   "status": "encerrado",
    "aberto_em": "2026-12-21T08:44:51.858309+00:00",
-   "encerrado_em": null,
+   "encerrado_em": "2026-12-22T21:52:44.275981+00:00",
    "entrada": 45702.53,
    "stop": 46658.03,
    "alvo": 44269.27,
@@ -29,9 +29,9 @@
     "risco_pct": 1.0,
     "distancia_stop_pct": 2.09
    },
-   "saida": null,
-   "motivo_saida": null,
-   "resultado_r": null,
+   "saida": 46658.03,
+   "motivo_saida": "stop",
+   "resultado_r": -1.143,
    "contexto": {
     "tendencia_maior": "baixa",
     "adx_1h": 24.2,
@@ -123,25 +123,30 @@
     "motivo_saida": "alvo"
    }
   ],
-  "executado_em": "2026-12-22T16:38:57.939386+00:00",
+  "executado_em": "2026-12-22T21:52:46.092399+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
   "sinais_total": 1,
-  "abertos": 1,
-  "encerrados": 0,
-  "taxa_acerto_pct": null,
-  "resultado_total_r": 0.0,
-  "expectativa_r": null,
-  "profit_factor": null,
-  "drawdown_max_r": 0.0,
-  "resultado_hoje_r": 0,
-  "curva_capital_r": []
+  "abertos": 0,
+  "encerrados": 1,
+  "taxa_acerto_pct": 0.0,
+  "resultado_total_r": -1.143,
+  "expectativa_r": -1.143,
+  "profit_factor": 0.0,
+  "drawdown_max_r": 1.143,
+  "resultado_hoje_r": -1.143,
+  "curva_capital_r": [
+   {
+    "em": "2026-12-22T21:52:44.275981+00:00",
+    "capital_r": -1.143
+   }
+  ]
  },
  "estado": {
-  "preco_btc": 45467.93,
+  "preco_btc": 48053.81,
   "regime_1h": "lateral",
-  "tendencia_maior": "baixa",
+  "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "banca_referencia_usd": 1000.0,
   "risco_por_sinal_pct": 1.0,
