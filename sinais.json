@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-23T17:11:35.985316+00:00",
+ "atualizado_em": "2026-12-23T22:50:09.578601+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -44,21 +44,14 @@
  "backtest": {
   "periodo_dias": 41.6,
   "timeframe": "1h (tendência maior 4h)",
-  "trades": 10,
-  "taxa_acerto_pct": 60.0,
-  "resultado_total_r": 3.0,
-  "expectativa_r": 0.3,
-  "profit_factor": 1.63,
+  "trades": 11,
+  "taxa_acerto_pct": 54.5,
+  "resultado_total_r": 2.88,
+  "expectativa_r": 0.262,
+  "profit_factor": 1.59,
   "drawdown_max_r": 2.42,
   "custos": "taxa 0,10% + slippage 0,05% por lado",
   "ultimos_trades": [
-   {
-    "em": "2026-11-18T23:00:00+00:00",
-    "direcao": "short",
-    "regime": "tendência",
-    "resultado_r": -1.226,
-    "motivo_saida": "stop"
-   },
    {
     "em": "2026-11-22T02:00:00+00:00",
     "direcao": "short",
@@ -121,9 +114,16 @@
     "regime": "tendência",
     "resultado_r": 1.271,
     "motivo_saida": "alvo"
+   },
+   {
+    "em": "2026-12-23T17:00:00+00:00",
+    "direcao": "long",
+    "regime": "tendência",
+    "resultado_r": -0.128,
+    "motivo_saida": "tempo"
    }
   ],
-  "executado_em": "2026-12-23T17:11:35.985166+00:00",
+  "executado_em": "2026-12-23T22:50:09.578477+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,17 +144,17 @@
   ]
  },
  "estado": {
-  "preco_btc": 46887.18,
-  "regime_1h": "transição",
+  "preco_btc": 47006.7,
+  "regime_1h": "lateral",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": 10.6,
-   "rotulo": "momento neutro",
-   "variacao_1h_pct": 0.29,
-   "variacao_4h_pct": -0.01,
-   "variacao_24h_pct": 4.04,
-   "volume_relativo_1h": 0.13,
+   "score": -20.8,
+   "rotulo": "pressão vendedora",
+   "variacao_1h_pct": 0.08,
+   "variacao_4h_pct": 0.19,
+   "variacao_24h_pct": -3.59,
+   "volume_relativo_1h": 0.65,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
    "acima_vwap": false,
