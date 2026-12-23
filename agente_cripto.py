@@ -592,7 +592,95 @@ def limite_diario_atingido(reg):
 # Estratégia: gera (ou não) um sinal, só a favor da tendência maior
 # ----------------------------------------------------------------------------
 
-def gerar_sinal(leitura, candles_por_tf, derivativos, reg):
+
+def momentum_intradiario(candles_1h, candles_15m, sentimento=None):
+    """
+    Leitura do MOMENTO (o que faltou em 22/12: BTC +5,5% no dia com o Radar
+    preso num short de tendência maior). Combina variação 1h/4h/24h, volume
+    relativo, rompimento da máxima/mínima de 24h, posição vs VWAP e
+    Fear & Greed num score de -100 (pressão vendedora) a +100 (compradora).
+    Não gera sinal sozinho: serve para (a) bloquear/invalidar sinal contra o
+    movimento e (b) alertar virada de sentimento mesmo contra a tendência maior.
+    """
+    def variacao(candles, n):
+        if len(candles) <= n or not candles[-1 - n]["close"]:
+            return None
+        return (candles[-1]["close"] / candles[-1 - n]["close"] - 1) * 100
+
+    preco = candles_1h[-1]["close"]
+    v1h, v4h, v24h = variacao(candles_1h, 1), variacao(candles_1h, 4), variacao(candles_1h, 24)
+    ultimas24 = candles_1h[-25:-1] or candles_1h[:-1]
+    max24 = max(c["high"] for c in ultimas24) if ultimas24 else None
+    min24 = min(c["low"] for c in ultimas24) if ultimas24 else None
+    rompeu_alta = bool(max24 and preco >= max24)
+    rompeu_baixa = bool(min24 and preco <= min24)
+    vols = [c["volume"] for c in candles_1h[-21:-1]]
+    volume_rel = (candles_1h[-1]["volume"] / (sum(vols) / len(vols))) if vols and sum(vols) else None
+    vwap = vwap_do_dia(candles_15m)
+    acima_vwap = bool(vwap and preco > vwap)
+    fg = sentimento.get("valor") if sentimento else None
+
+    score = 0.0
+    if v1h is not None:
+        score += max(-25, min(25, v1h * 12))
+    if v4h is not None:
+        score += max(-30, min(30, v4h * 8))
+    if v24h is not None:
+        score += max(-20, min(20, v24h * 4))
+    if rompeu_alta:
+        score += 15
+    if rompeu_baixa:
+        score -= 15
+    if volume_rel and volume_rel >= 1.5 and v1h:
+        score += 10 if v1h > 0 else -10
+    if vwap:
+        score += 5 if acima_vwap else -5
+    if fg is not None:
+        # sentimento extremo contra o movimento = alerta de exaustão, peso leve
+        score += max(-5, min(5, (fg - 50) / 10))
+    score = round(max(-100, min(100, score)), 1)
+
+    if score >= 45:
+        rotulo = "pressão compradora forte"
+    elif score >= 20:
+        rotulo = "pressão compradora"
+    elif score <= -45:
+        rotulo = "pressão vendedora forte"
+    elif score <= -20:
+        rotulo = "pressão vendedora"
+    else:
+        rotulo = "momento neutro"
+    return {
+        "score": score, "rotulo": rotulo,
+        "variacao_1h_pct": round(v1h, 2) if v1h is not None else None,
+        "variacao_4h_pct": round(v4h, 2) if v4h is not None else None,
+        "variacao_24h_pct": round(v24h, 2) if v24h is not None else None,
+        "volume_relativo_1h": round(volume_rel, 2) if volume_rel else None,
+        "rompeu_maxima_24h": rompeu_alta, "rompeu_minima_24h": rompeu_baixa,
+        "acima_vwap": acima_vwap, "fear_and_greed": fg,
+    }
+
+
+def invalidar_sinais_contra_momentum(reg, preco, momentum):
+    """Fecha sinal aberto quando o momento vira forte contra ele (ex.: short
+    aberto e score >= +45). Não espera o stop: a tese morreu antes."""
+    fechados = []
+    for s in reg["sinais"]:
+        if s["status"] != "aberto":
+            continue
+        contra = (s["direcao"] == "short" and momentum["score"] >= 45) or \
+                 (s["direcao"] == "long" and momentum["score"] <= -45)
+        if contra:
+            s["status"] = "encerrado"
+            s["encerrado_em"] = datetime.now(timezone.utc).isoformat()
+            s["saida"] = round(preco, 2)
+            s["motivo_saida"] = "invalidacao_momentum"
+            s["resultado_r"] = _resultado_r(s, preco)
+            fechados.append(s["id"])
+    return fechados
+
+
+def gerar_sinal(leitura, candles_por_tf, derivativos, reg, momentum=None):
     """
     Retorna (sinal|None, motivos_sem_sinal).
     Regras duras: tendência maior (1d+4h) define a direção permitida;
@@ -605,6 +693,17 @@ def gerar_sinal(leitura, candles_por_tf, derivativos, reg):
         return None, ["tendência maior (diário+4h) sem alinhamento — sem sinal contra/neutro"]
     direcao = "long" if maior_alta else "short"
     sinal_dir = 1 if direcao == "long" else -1
+
+    # --- momento manda: nunca abrir contra pressão forte contrária ---
+    if momentum:
+        if direcao == "short" and momentum["score"] >= 35:
+            return None, [f"momento comprador forte (score {momentum['score']:+.0f}, "
+                          f"24h {momentum['variacao_24h_pct']:+.1f}%) contra a tendência maior "
+                          f"— short bloqueado, aguardando o movimento esfriar"]
+        if direcao == "long" and momentum["score"] <= -35:
+            return None, [f"momento vendedor forte (score {momentum['score']:+.0f}, "
+                          f"24h {momentum['variacao_24h_pct']:+.1f}%) contra a tendência maior "
+                          f"— long bloqueado, aguardando o movimento esfriar"]
 
     pausado, _ = limite_diario_atingido(reg)
     if pausado:
@@ -846,10 +945,11 @@ def analisar():
     alts = forca_relativa_alts(candles_por_tf["1d"])
     sr = suporte_resistencia(candles_por_tf["1h"])
     vwap = vwap_do_dia(candles_por_tf["15m"])
+    momentum = momentum_intradiario(candles_por_tf["1h"], candles_por_tf["15m"], sentimento)
     return {
         "candles": candles_por_tf, "leitura": leitura,
         "derivativos": derivativos, "dominancia": dominancia,
-        "sentimento": sentimento, "alts": alts, "sr": sr, "vwap": vwap,
+        "sentimento": sentimento, "alts": alts, "sr": sr, "vwap": vwap, "momentum": momentum,
         "preco": leitura["1h"]["preco"],
     }
 
@@ -908,6 +1008,7 @@ def montar_mensagem(a, sinal, motivos, reg):
     return f"""📡 <b>RADARCRIPTO — O mercado no seu radar</b>
 
 📌 <b>BTC/USDT:</b> US$ {_fmt(a['preco'])} · Medo &amp; Ganância: {sent_txt}
+🌡️ <b>Momento:</b> {a['momentum']['rotulo']} (score {a['momentum']['score']:+.0f}) · 1h {a['momentum']['variacao_1h_pct']:+.2f}% · 4h {a['momentum']['variacao_4h_pct']:+.2f}% · 24h {a['momentum']['variacao_24h_pct']:+.2f}% · volume {a['momentum']['volume_relativo_1h']}x
 🧭 <b>Multi-timeframe</b> (sinal só a favor do diário+4h):
 {chr(10).join(linhas_mtf)}
 🧱 Suporte {sup} · Resistência {res} · VWAP do dia US$ {_fmt(a['vwap'], 0)}
@@ -947,7 +1048,10 @@ def executar(enviar=True, registrar=True):
     a = analisar()
     reg = carregar_registro()
     avaliar_sinais_abertos(reg, a["candles"]["5m"])
-    sinal, motivos = gerar_sinal(a["leitura"], a["candles"], a["derivativos"], reg)
+    invalidados = invalidar_sinais_contra_momentum(reg, a["preco"], a["momentum"])
+    if invalidados:
+        print(f"Sinais invalidados por momentum contrário: {invalidados}")
+    sinal, motivos = gerar_sinal(a["leitura"], a["candles"], a["derivativos"], reg, a["momentum"])
     if sinal:
         reg["sinais"].append(sinal)
     # backtest a cada execução (1000 candles 1h ≈ 41 dias)
@@ -967,6 +1071,8 @@ def executar(enviar=True, registrar=True):
                             else "baixa" if a["leitura"]["1d"]["tendencia"] == "baixa"
                             and a["leitura"]["4h"]["tendencia"] == "baixa" else "sem alinhamento"),
         "sinais_pausados_hoje": pausado,
+        "momentum": a["momentum"],
+        "sentimento": a["sentimento"],
         "banca_referencia_usd": BANCA_USD,
         "risco_por_sinal_pct": RISCO_PCT,
         "limite_perda_dia_pct": LIMITE_PERDA_DIA_PCT,

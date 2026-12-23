@@ -1275,6 +1275,7 @@ function renderHistorico(){
     +card("Resultado acumulado",String(st.resultado_total_r||0).replace(".",",")+"R","1R = risco de 1% da banca por sinal")
     +card("Expectativa / sinal",st.expectativa_r===null||st.expectativa_r===undefined?"—":String(st.expectativa_r).replace(".",",")+"R","média por sinal encerrado, já com custos")
     +card("Drawdown máximo",String(st.drawdown_max_r||0).replace(".",",")+"R","maior queda da curva de capital")
+    +card("Momento do mercado",(reg.estado&&reg.estado.momentum)?((reg.estado.momentum.score>0?"+":"")+reg.estado.momentum.score):"—",(reg.estado&&reg.estado.momentum)?(reg.estado.momentum.rotulo+" · 24h "+reg.estado.momentum.variacao_24h_pct+"% · volume "+reg.estado.momentum.volume_relativo_1h+"x"):"aguardando leitura do robô")
     +card("Hoje",String(st.resultado_hoje_r||0).replace(".",",")+"R",
       reg.estado&&reg.estado.sinais_pausados_hoje?"limite de perda diária atingido — sinais pausados":"limite diário: -3R pausa os sinais");
   /* curva de capital */
