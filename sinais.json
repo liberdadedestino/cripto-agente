@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-25T13:32:35.706525+00:00",
+ "atualizado_em": "2026-12-25T19:44:16.468110+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -45,18 +45,18 @@
   "periodo_dias": 41.6,
   "timeframe": "1h (tendência maior 4h)",
   "trades": 11,
-  "taxa_acerto_pct": 63.6,
-  "resultado_total_r": 4.32,
-  "expectativa_r": 0.392,
-  "profit_factor": 1.9,
-  "drawdown_max_r": 2.42,
+  "taxa_acerto_pct": 72.7,
+  "resultado_total_r": 6.83,
+  "expectativa_r": 0.621,
+  "profit_factor": 2.91,
+  "drawdown_max_r": 1.21,
   "custos": "taxa 0,10% + slippage 0,05% por lado",
   "ultimos_trades": [
    {
-    "em": "2026-11-22T02:00:00+00:00",
+    "em": "2026-11-22T07:00:00+00:00",
     "direcao": "short",
     "regime": "tendência",
-    "resultado_r": -1.192,
+    "resultado_r": -1.213,
     "motivo_saida": "stop"
    },
    {
@@ -123,7 +123,7 @@
     "motivo_saida": "alvo"
    }
   ],
-  "executado_em": "2026-12-25T13:32:35.706449+00:00",
+  "executado_em": "2026-12-25T19:44:16.468037+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,17 +144,17 @@
   ]
  },
  "estado": {
-  "preco_btc": 49615.31,
+  "preco_btc": 49464.56,
   "regime_1h": "tendência",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": -27.7,
-   "rotulo": "pressão vendedora",
-   "variacao_1h_pct": -1.31,
-   "variacao_4h_pct": -1.51,
-   "variacao_24h_pct": 2.13,
-   "volume_relativo_1h": 1.19,
+   "score": -0.0,
+   "rotulo": "momento neutro",
+   "variacao_1h_pct": -0.05,
+   "variacao_4h_pct": 0.0,
+   "variacao_24h_pct": 2.28,
+   "volume_relativo_1h": 0.21,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
    "acima_vwap": false,
