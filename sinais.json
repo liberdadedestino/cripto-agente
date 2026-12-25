@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-25T05:45:47.789254+00:00",
+ "atualizado_em": "2026-12-25T13:32:35.706525+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -123,7 +123,7 @@
     "motivo_saida": "alvo"
    }
   ],
-  "executado_em": "2026-12-25T05:45:47.789069+00:00",
+  "executado_em": "2026-12-25T13:32:35.706449+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,20 +144,20 @@
   ]
  },
  "estado": {
-  "preco_btc": 49764.96,
+  "preco_btc": 49615.31,
   "regime_1h": "tendência",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": 31.9,
-   "rotulo": "pressão compradora",
-   "variacao_1h_pct": 0.84,
-   "variacao_4h_pct": 0.42,
-   "variacao_24h_pct": 4.23,
-   "volume_relativo_1h": 0.66,
+   "score": -27.7,
+   "rotulo": "pressão vendedora",
+   "variacao_1h_pct": -1.31,
+   "variacao_4h_pct": -1.51,
+   "variacao_24h_pct": 2.13,
+   "volume_relativo_1h": 1.19,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
-   "acima_vwap": true,
+   "acima_vwap": false,
    "fear_and_greed": 15
   },
   "sentimento": {
