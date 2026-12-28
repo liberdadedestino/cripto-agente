@@ -148,6 +148,87 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;colo
   </div>
 </section>
 
+<!-- ===== Painel de sentimento (inserir após </section> de #mercado) ===== -->
+<section id="sentimento" class="reveal">
+  <div class="sec-head"><h2>🧭 Sentimento do mercado</h2><span class="src">Manchetes BR/mundo de hora em hora · leitura do X manual</span></div>
+  <div class="grid3">
+    <div class="card">
+      <h3 style="font-family:Sora,sans-serif;margin-bottom:8px">Viés das manchetes</h3>
+      <div class="gauge-num" id="sent-score">—</div>
+      <div class="mut" id="sent-label" style="font-weight:700">Carregando manchetes…</div>
+      <div class="mut" style="font-size:12px" id="sent-meta"></div>
+      <div id="sent-headlines" style="margin-top:10px;font-size:13px;line-height:1.5"></div>
+    </div>
+    <div class="card">
+      <h3 style="font-family:Sora,sans-serif;margin-bottom:8px">Momentum do Radar</h3>
+      <div class="gauge-num" id="sent-momentum">—</div>
+      <div class="mut" id="sent-momentum-label" style="font-weight:700">—</div>
+      <div class="mut" style="font-size:12px" id="sent-fng">Medo &amp; Ganância: —</div>
+      <p class="mut" style="font-size:12px;margin-top:10px">Score do robô (preço, volume e VWAP) e índice diário alternative.me. Contexto, não recomendação.</p>
+    </div>
+    <div class="card">
+      <h3 style="font-family:Sora,sans-serif;margin-bottom:8px">Leitura do X (via Grok)</h3>
+      <p class="reading" id="sent-x">Carregando leitura…</p>
+      <div class="mut" style="font-size:12px;margin-top:10px" id="sent-x-meta"></div>
+    </div>
+  </div>
+</section>
+<script>
+(async function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const idade=iso=>{const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));
+    if(m<60)return 'há '+m+' min';const h=Math.floor(m/60);
+    if(h<24)return 'há '+h+'h'+(m%60?' '+(m%60)+'min':'');
+    return 'há '+Math.floor(h/24)+' dia(s)';};
+  const quando=iso=>new Date(iso).toLocaleString('pt-BR',
+    {timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  // sentimento: sinais.json (atualizado de hora em hora pelo bot) ou
+  // sentimento.json (arquivo publicado); usa o mais recente dos dois
+  let sinaisCache=null;
+  try{sinaisCache=await (await fetch('sinais.json?ts='+Date.now())).json();}catch(e){}
+  try{
+    let d=null;
+    try{d=await (await fetch('sentimento.json?ts='+Date.now())).json();}catch(e){}
+    const sp=sinaisCache&&sinaisCache.sentimento_painel;
+    if(sp&&(!d||new Date(sp.atualizado_em)>new Date(d.atualizado_em)))d=sp;
+    if(!d)throw new Error('sem dados');
+    const v=d.vies_manchetes||{};
+    if(v.score!=null){
+      $('sent-score').textContent=(v.score>0?'+':'')+v.score;
+      $('sent-score').style.color=v.score<-10?'var(--down)':v.score>10?'var(--up)':'#F0B90B';
+      $('sent-label').textContent='Viés '+v.rotulo+' (-100 vendedor · +100 comprador)';
+      $('sent-meta').textContent=v.manchetes_avaliadas+' manchetes · '+v.positivas+' positivas, '
+        +v.negativas+' negativas · atualizado '+quando(v.atualizado_em)+' ('+idade(v.atualizado_em)+')';
+      $('sent-headlines').innerHTML=(v.destaques||[]).slice(0,3).map(m=>
+        '<div>'+(m.pontos>0?'🟢':m.pontos<0?'🔴':'⚪')+' '+esc(m.titulo)
+        +' <span class="mut">— '+esc(m.fonte)+'</span></div>').join('');
+    }else{$('sent-label').textContent='Sem manchetes no momento.';}
+    const x=d.leitura_x||{};
+    if(x.resumo){
+      $('sent-x').textContent=x.resumo;
+      $('sent-x-meta').textContent='Leitura manual de '+quando(x.atualizado_em)
+        +' ('+idade(x.atualizado_em)+') · não é ao vivo';
+    }else{$('sent-x').textContent='Nenhuma leitura registrada ainda.';}
+  }catch(e){
+    $('sent-label').textContent='Painel de sentimento indisponível no momento.';
+    $('sent-x').textContent='Leitura do X indisponível no momento.';
+  }
+  // momentum + Medo & Ganância (fonte já existente no site)
+  try{
+    const s=sinaisCache||await (await fetch('sinais.json?ts='+Date.now())).json();
+    const mo=(s.estado||{}).momentum||{};
+    if(mo.score!=null){
+      $('sent-momentum').textContent=(mo.score>0?'+':'')+Math.round(mo.score);
+      $('sent-momentum').style.color=mo.score<-10?'var(--down)':mo.score>10?'var(--up)':'#F0B90B';
+      $('sent-momentum-label').textContent=mo.rotulo||'—';
+    }
+    const fng=(s.estado||{}).sentimento||{};
+    if(fng.valor!=null)$('sent-fng').textContent='Medo & Ganância: '+fng.valor+' ('+(fng.rotulo||'')+')';
+  }catch(e){/* mantém os traços; resto do painel segue */}
+})();
+</script>
+
 <section id="baleias" class="reveal">
   <div class="sec-head"><h2>🐋 Baleias em tempo real</h2><span class="src">Grandes ordens (Binance) + grandes transações BTC (mempool.space)</span></div>
   <div class="grid2">

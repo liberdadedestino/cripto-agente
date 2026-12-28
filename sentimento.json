@@ -1,0 +1,58 @@
+{
+ "versao": 1,
+ "atualizado_em": "2026-12-28T13:45:51.313674+00:00",
+ "vies_manchetes": {
+  "score": -9,
+  "rotulo": "neutro",
+  "manchetes_avaliadas": 55,
+  "positivas": 3,
+  "negativas": 9,
+  "neutras": 43,
+  "destaques": [
+   {
+    "fonte": "Livecoins",
+    "titulo": "Coinbase sofre ataque hacker no dia de Natal e perde mais de US$ 85 milhões",
+    "pontos": -3
+   },
+   {
+    "fonte": "Livecoins",
+    "titulo": "Anbima lança guia para prevenção de fraudes no mercado de ativos virtuais",
+    "pontos": -2
+   },
+   {
+    "fonte": "Livecoins",
+    "titulo": "“Bitcoin ficou barato e a vontade sumiu”, diz Raul Sena ao alertar para queda até US$ 20 mil",
+    "pontos": -2
+   },
+   {
+    "fonte": "CoinDesk",
+    "titulo": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
+    "pontos": 1
+   },
+   {
+    "fonte": "CoinDesk",
+    "titulo": "It’s time to update the store-of-value definition in the age of AI and hacking",
+    "pontos": -1
+   }
+  ],
+  "atualizado_em": "2026-12-28T13:45:51.313674+00:00"
+ },
+ "fontes_ok": [
+  "CoinDesk",
+  "Cointelegraph",
+  "Cointelegraph Brasil",
+  "Livecoins"
+ ],
+ "fontes_erro": [
+  {
+   "fonte": "Portal do Bitcoin",
+   "erro": "URLError"
+  }
+ ],
+ "leitura_x": {
+  "atualizado_em": "2026-12-28T13:31:00+00:00",
+  "resumo": "Sentimento vendedor/bearish no X: BTC abaixo de US$ 48 mil (mínima ~US$ 47,6 mil), liquidações de longs, whale com short de ~US$ 73 milhões em BTC (13x) e o ataque dos EUA a Cuba pressionando ativos de risco, com liquidez fina de fim de ano.",
+  "fonte": "Leitura manual do X via Grok (não é ao vivo)"
+ },
+ "aviso": "Leitura de contexto, não recomendação de investimento."
+}

@@ -1105,6 +1105,11 @@ if __name__ == "__main__":
         # Falha => exit 1, para a execução ficar vermelha em vez de verde muda.
         try:
             executar(enviar=True, registrar=True)
+            try:
+                import sentimento
+                sentimento.main()
+            except Exception:
+                pass  # sentimento nunca derruba o bot
         except Exception as e:
             print(f"Erro ao disparar alerta: {e}", file=sys.stderr)
             sys.exit(1)
@@ -1112,6 +1117,11 @@ if __name__ == "__main__":
         while True:
             try:
                 executar(enviar=True, registrar=True)
+                try:
+                    import sentimento
+                    sentimento.main()
+                except Exception:
+                    pass  # sentimento nunca derruba o bot
             except Exception as e:
                 print(f"Erro ao disparar alerta: {e}", file=sys.stderr)
             time.sleep(3600)
