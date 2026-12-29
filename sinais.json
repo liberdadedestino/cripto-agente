@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-29T10:45:25.156373+00:00",
+ "atualizado_em": "2026-12-29T18:44:04.268484+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -123,7 +123,7 @@
     "motivo_saida": "stop"
    }
   ],
-  "executado_em": "2026-12-29T10:45:25.156274+00:00",
+  "executado_em": "2026-12-29T18:44:04.268372+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,19 +144,19 @@
   ]
  },
  "estado": {
-  "preco_btc": 48368.54,
-  "regime_1h": "lateral",
+  "preco_btc": 47857.37,
+  "regime_1h": "tendência",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": -24.1,
+   "score": -42.3,
    "rotulo": "pressão vendedora",
-   "variacao_1h_pct": -0.61,
-   "variacao_4h_pct": -1.18,
-   "variacao_24h_pct": 0.35,
-   "volume_relativo_1h": 0.52,
+   "variacao_1h_pct": -0.41,
+   "variacao_4h_pct": -1.07,
+   "variacao_24h_pct": -1.25,
+   "volume_relativo_1h": 0.76,
    "rompeu_maxima_24h": false,
-   "rompeu_minima_24h": false,
+   "rompeu_minima_24h": true,
    "acima_vwap": false,
    "fear_and_greed": 12
   },
@@ -170,19 +170,29 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2026-12-29T10:45:27.291411+00:00",
+  "atualizado_em": "2026-12-29T18:44:06.968178+00:00",
   "vies_manchetes": {
-   "score": -12,
+   "score": -17,
    "rotulo": "vendedor",
    "manchetes_avaliadas": 70,
-   "positivas": 8,
-   "negativas": 16,
-   "neutras": 46,
+   "positivas": 7,
+   "negativas": 19,
+   "neutras": 44,
    "destaques": [
     {
      "fonte": "Livecoins",
      "titulo": "Coinbase sofre ataque hacker no dia de Natal e perde mais de US$ 85 milhões",
      "pontos": -3
+    },
+    {
+     "fonte": "Portal do Bitcoin",
+     "titulo": "Brasil Bitcoin perde R$ 38 milhões em ataque hacker",
+     "pontos": -3
+    },
+    {
+     "fonte": "Cointelegraph",
+     "titulo": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
+     "pontos": -2
     },
     {
      "fonte": "Cointelegraph Brasil",
@@ -191,21 +201,11 @@
     },
     {
      "fonte": "Livecoins",
-     "titulo": "Bitcoin perde os US$ 50 mil com ataque dos EUA a Cuba",
-     "pontos": -2
-    },
-    {
-     "fonte": "Livecoins",
-     "titulo": "Anbima lança guia para prevenção de fraudes no mercado de ativos virtuais",
-     "pontos": -2
-    },
-    {
-     "fonte": "Livecoins",
-     "titulo": "“Bitcoin ficou barato e a vontade sumiu”, diz Raul Sena ao alertar para queda até US$ 20 mil",
+     "titulo": "Possível ataque hacker contra corretora Brasil Bitcoin leva R$ 38 milhões em cripto da empresa",
      "pontos": -2
     }
    ],
-   "atualizado_em": "2026-12-29T10:45:27.291411+00:00"
+   "atualizado_em": "2026-12-29T18:44:06.968178+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
@@ -216,8 +216,8 @@
   ],
   "fontes_erro": [],
   "leitura_x": {
-   "atualizado_em": "2026-12-28T13:31:00+00:00",
-   "resumo": "Sentimento vendedor/bearish no X: BTC abaixo de US$ 48 mil (mínima ~US$ 47,6 mil), liquidações de longs, whale com short de ~US$ 73 milhões em BTC (13x) e o ataque dos EUA a Cuba pressionando ativos de risco, com liquidez fina de fim de ano.",
+   "atualizado_em": "2026-12-29T18:33:00+00:00",
+   "resumo": "Sentimento vendedor no X (BTC -35, ETH -25; confiança 6/10): BTC ~US$ 48-49 mil com Medo & Ganância 12 (medo extremo), ETFs BTC com ~US$ 148 mi de entrada em 28/12 (3º dia seguido) mas liquidações de longs e dominância BTC ~54% mostram defesa em BTC/stables, sem rotação pra memecoins. Risco do dia: hack de ~US$ 6,7 mi na corretora brasileira Brasil Bitcoin, operações suspensas.",
    "fonte": "Leitura manual do X via Grok (não é ao vivo)"
   },
   "aviso": "Leitura de contexto, não recomendação de investimento."
