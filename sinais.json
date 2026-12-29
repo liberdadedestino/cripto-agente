@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-28T18:54:09.915787+00:00",
+ "atualizado_em": "2026-12-29T02:19:19.937763+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -44,11 +44,11 @@
  "backtest": {
   "periodo_dias": 41.6,
   "timeframe": "1h (tendência maior 4h)",
-  "trades": 11,
-  "taxa_acerto_pct": 63.6,
-  "resultado_total_r": 4.3,
-  "expectativa_r": 0.391,
-  "profit_factor": 1.9,
+  "trades": 10,
+  "taxa_acerto_pct": 70.0,
+  "resultado_total_r": 5.5,
+  "expectativa_r": 0.55,
+  "profit_factor": 2.53,
   "drawdown_max_r": 1.24,
   "custos": "taxa 0,10% + slippage 0,05% por lado",
   "ultimos_trades": [
@@ -123,7 +123,7 @@
     "motivo_saida": "stop"
    }
   ],
-  "executado_em": "2026-12-28T18:54:09.915690+00:00",
+  "executado_em": "2026-12-29T02:19:19.937673+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,24 +144,24 @@
   ]
  },
  "estado": {
-  "preco_btc": 48444.28,
-  "regime_1h": "tendência",
+  "preco_btc": 48807.2,
+  "regime_1h": "lateral",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": -28.2,
-   "rotulo": "pressão vendedora",
-   "variacao_1h_pct": -0.34,
-   "variacao_4h_pct": -0.18,
-   "variacao_24h_pct": -3.5,
-   "volume_relativo_1h": 0.43,
+   "score": -8.8,
+   "rotulo": "momento neutro",
+   "variacao_1h_pct": -0.33,
+   "variacao_4h_pct": 0.19,
+   "variacao_24h_pct": 0.59,
+   "volume_relativo_1h": 0.23,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
    "acima_vwap": false,
-   "fear_and_greed": 13
+   "fear_and_greed": 12
   },
   "sentimento": {
-   "valor": 13,
+   "valor": 12,
    "rotulo": "Extreme Fear"
   },
   "banca_referencia_usd": 1000.0,
@@ -170,13 +170,13 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2026-12-28T18:54:11.657342+00:00",
+  "atualizado_em": "2026-12-29T02:19:22.414584+00:00",
   "vies_manchetes": {
-   "score": -13,
+   "score": -14,
    "rotulo": "vendedor",
    "manchetes_avaliadas": 70,
-   "positivas": 5,
-   "negativas": 15,
+   "positivas": 4,
+   "negativas": 16,
    "neutras": 50,
    "destaques": [
     {
@@ -205,7 +205,7 @@
      "pontos": -2
     }
    ],
-   "atualizado_em": "2026-12-28T18:54:11.657342+00:00"
+   "atualizado_em": "2026-12-29T02:19:22.414584+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
