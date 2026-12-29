@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-29T02:19:19.937763+00:00",
+ "atualizado_em": "2026-12-29T10:45:25.156373+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -123,7 +123,7 @@
     "motivo_saida": "stop"
    }
   ],
-  "executado_em": "2026-12-29T02:19:19.937673+00:00",
+  "executado_em": "2026-12-29T10:45:25.156274+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,17 +144,17 @@
   ]
  },
  "estado": {
-  "preco_btc": 48807.2,
+  "preco_btc": 48368.54,
   "regime_1h": "lateral",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": -8.8,
-   "rotulo": "momento neutro",
-   "variacao_1h_pct": -0.33,
-   "variacao_4h_pct": 0.19,
-   "variacao_24h_pct": 0.59,
-   "volume_relativo_1h": 0.23,
+   "score": -24.1,
+   "rotulo": "pressão vendedora",
+   "variacao_1h_pct": -0.61,
+   "variacao_4h_pct": -1.18,
+   "variacao_24h_pct": 0.35,
+   "volume_relativo_1h": 0.52,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
    "acima_vwap": false,
@@ -170,19 +170,24 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2026-12-29T02:19:22.414584+00:00",
+  "atualizado_em": "2026-12-29T10:45:27.291411+00:00",
   "vies_manchetes": {
-   "score": -14,
+   "score": -12,
    "rotulo": "vendedor",
    "manchetes_avaliadas": 70,
-   "positivas": 4,
+   "positivas": 8,
    "negativas": 16,
-   "neutras": 50,
+   "neutras": 46,
    "destaques": [
     {
      "fonte": "Livecoins",
      "titulo": "Coinbase sofre ataque hacker no dia de Natal e perde mais de US$ 85 milhões",
      "pontos": -3
+    },
+    {
+     "fonte": "Cointelegraph Brasil",
+     "titulo": "Hacker da Coinbase começou a se preparar 19 meses antes do ataque: BitOK",
+     "pontos": -2
     },
     {
      "fonte": "Livecoins",
@@ -198,14 +203,9 @@
      "fonte": "Livecoins",
      "titulo": "“Bitcoin ficou barato e a vontade sumiu”, diz Raul Sena ao alertar para queda até US$ 20 mil",
      "pontos": -2
-    },
-    {
-     "fonte": "Portal do Bitcoin",
-     "titulo": "Coinbase perde US$ 86 milhões em hack no Natal",
-     "pontos": -2
     }
    ],
-   "atualizado_em": "2026-12-29T02:19:22.414584+00:00"
+   "atualizado_em": "2026-12-29T10:45:27.291411+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
