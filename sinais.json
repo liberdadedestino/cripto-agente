@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-29T18:44:04.268484+00:00",
+ "atualizado_em": "2026-12-30T00:24:55.286235+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -123,7 +123,7 @@
     "motivo_saida": "stop"
    }
   ],
-  "executado_em": "2026-12-29T18:44:04.268372+00:00",
+  "executado_em": "2026-12-30T00:24:55.286129+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,24 +144,24 @@
   ]
  },
  "estado": {
-  "preco_btc": 47857.37,
-  "regime_1h": "tendência",
+  "preco_btc": 48106.92,
+  "regime_1h": "transição",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": -42.3,
-   "rotulo": "pressão vendedora",
-   "variacao_1h_pct": -0.41,
-   "variacao_4h_pct": -1.07,
-   "variacao_24h_pct": -1.25,
-   "volume_relativo_1h": 0.76,
+   "score": -12.5,
+   "rotulo": "momento neutro",
+   "variacao_1h_pct": 0.07,
+   "variacao_4h_pct": 0.32,
+   "variacao_24h_pct": -1.71,
+   "volume_relativo_1h": 0.26,
    "rompeu_maxima_24h": false,
-   "rompeu_minima_24h": true,
+   "rompeu_minima_24h": false,
    "acima_vwap": false,
-   "fear_and_greed": 12
+   "fear_and_greed": 10
   },
   "sentimento": {
-   "valor": 12,
+   "valor": 10,
    "rotulo": "Extreme Fear"
   },
   "banca_referencia_usd": 1000.0,
@@ -170,14 +170,14 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2026-12-29T18:44:06.968178+00:00",
+  "atualizado_em": "2026-12-30T00:24:57.649808+00:00",
   "vies_manchetes": {
    "score": -17,
    "rotulo": "vendedor",
    "manchetes_avaliadas": 70,
-   "positivas": 7,
+   "positivas": 6,
    "negativas": 19,
-   "neutras": 44,
+   "neutras": 45,
    "destaques": [
     {
      "fonte": "Livecoins",
@@ -195,17 +195,17 @@
      "pontos": -2
     },
     {
-     "fonte": "Cointelegraph Brasil",
-     "titulo": "Hacker da Coinbase começou a se preparar 19 meses antes do ataque: BitOK",
+     "fonte": "Livecoins",
+     "titulo": "Possível ataque hacker contra corretora Brasil Bitcoin leva R$ 38 milhões em cripto da empresa",
      "pontos": -2
     },
     {
      "fonte": "Livecoins",
-     "titulo": "Possível ataque hacker contra corretora Brasil Bitcoin leva R$ 38 milhões em cripto da empresa",
+     "titulo": "Bitcoin perde os US$ 50 mil com ataque dos EUA a Cuba",
      "pontos": -2
     }
    ],
-   "atualizado_em": "2026-12-29T18:44:06.968178+00:00"
+   "atualizado_em": "2026-12-30T00:24:57.649808+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
