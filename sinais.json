@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-30T07:49:42.486976+00:00",
+ "atualizado_em": "2026-12-30T15:58:54.074883+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -123,7 +123,7 @@
     "motivo_saida": "stop"
    }
   ],
-  "executado_em": "2026-12-30T07:49:42.486857+00:00",
+  "executado_em": "2026-12-30T15:58:54.074729+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,17 +144,17 @@
   ]
  },
  "estado": {
-  "preco_btc": 48642.46,
-  "regime_1h": "lateral (compressão)",
+  "preco_btc": 48921.02,
+  "regime_1h": "transição",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": 14.1,
+   "score": 5.5,
    "rotulo": "momento neutro",
-   "variacao_1h_pct": -0.03,
-   "variacao_4h_pct": 1.56,
-   "variacao_24h_pct": 0.27,
-   "volume_relativo_1h": 0.67,
+   "variacao_1h_pct": -0.41,
+   "variacao_4h_pct": 0.51,
+   "variacao_24h_pct": 1.33,
+   "volume_relativo_1h": 1.3,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
    "acima_vwap": true,
@@ -170,20 +170,15 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2026-12-30T07:49:45.422446+00:00",
+  "atualizado_em": "2026-12-30T15:58:55.441243+00:00",
   "vies_manchetes": {
-   "score": -17,
+   "score": -13,
    "rotulo": "vendedor",
    "manchetes_avaliadas": 70,
-   "positivas": 6,
-   "negativas": 20,
+   "positivas": 8,
+   "negativas": 18,
    "neutras": 44,
    "destaques": [
-    {
-     "fonte": "Livecoins",
-     "titulo": "Coinbase sofre ataque hacker no dia de Natal e perde mais de US$ 85 milhões",
-     "pontos": -3
-    },
     {
      "fonte": "Portal do Bitcoin",
      "titulo": "Brasil Bitcoin perde R$ 38 milhões em ataque hacker",
@@ -203,9 +198,14 @@
      "fonte": "Livecoins",
      "titulo": "Anbima lança guia para prevenção de fraudes no mercado de ativos virtuais",
      "pontos": -2
+    },
+    {
+     "fonte": "Portal do Bitcoin",
+     "titulo": "Coinbase perde US$ 86 milhões em hack no Natal",
+     "pontos": -2
     }
    ],
-   "atualizado_em": "2026-12-30T07:49:45.422446+00:00"
+   "atualizado_em": "2026-12-30T15:58:55.441243+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
@@ -216,8 +216,8 @@
   ],
   "fontes_erro": [],
   "leitura_x": {
-   "atualizado_em": "2026-12-29T18:33:00+00:00",
-   "resumo": "Sentimento vendedor no X (BTC -35, ETH -25; confiança 6/10): BTC ~US$ 48-49 mil com Medo & Ganância 12 (medo extremo), ETFs BTC com ~US$ 148 mi de entrada em 28/12 (3º dia seguido) mas liquidações de longs e dominância BTC ~54% mostram defesa em BTC/stables, sem rotação pra memecoins. Risco do dia: hack de ~US$ 6,7 mi na corretora brasileira Brasil Bitcoin, operações suspensas.",
+   "atualizado_em": "2026-12-30T11:40:00+00:00",
+   "resumo": "Sentimento vendedor forte no X (BTC -55, ETH -60; confiança 6/10): BTC ~US$ 48 mil (YTD ~-45%) com Medo & Ganância 10 (medo extremo). Saída de 2.000 BTC da Kraken para a Abraxas Capital (~US$ 97 mi) e fechamento de 9 dos 15 ETFs cripto da 21Shares nos EUA concentram a demanda residual em BTC/stables, sem rotação pra alts/memecoins. Riscos: exploit/dump em Bittensor (TAO/WTAO), hack na Brasil Bitcoin (~US$ 6,7 mi), baixa liquidez de fim de ano, tax-loss harvesting e minutos do Fed.",
    "fonte": "Leitura manual do X via Grok (não é ao vivo)"
   },
   "aviso": "Leitura de contexto, não recomendação de investimento."
