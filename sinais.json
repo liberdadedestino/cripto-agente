@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-30T00:24:55.286235+00:00",
+ "atualizado_em": "2026-12-30T07:49:42.486976+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -123,7 +123,7 @@
     "motivo_saida": "stop"
    }
   ],
-  "executado_em": "2026-12-30T00:24:55.286129+00:00",
+  "executado_em": "2026-12-30T07:49:42.486857+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,20 +144,20 @@
   ]
  },
  "estado": {
-  "preco_btc": 48106.92,
-  "regime_1h": "transição",
+  "preco_btc": 48642.46,
+  "regime_1h": "lateral (compressão)",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": -12.5,
+   "score": 14.1,
    "rotulo": "momento neutro",
-   "variacao_1h_pct": 0.07,
-   "variacao_4h_pct": 0.32,
-   "variacao_24h_pct": -1.71,
-   "volume_relativo_1h": 0.26,
+   "variacao_1h_pct": -0.03,
+   "variacao_4h_pct": 1.56,
+   "variacao_24h_pct": 0.27,
+   "volume_relativo_1h": 0.67,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
-   "acima_vwap": false,
+   "acima_vwap": true,
    "fear_and_greed": 10
   },
   "sentimento": {
@@ -170,14 +170,14 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2026-12-30T00:24:57.649808+00:00",
+  "atualizado_em": "2026-12-30T07:49:45.422446+00:00",
   "vies_manchetes": {
    "score": -17,
    "rotulo": "vendedor",
    "manchetes_avaliadas": 70,
    "positivas": 6,
-   "negativas": 19,
-   "neutras": 45,
+   "negativas": 20,
+   "neutras": 44,
    "destaques": [
     {
      "fonte": "Livecoins",
@@ -190,11 +190,6 @@
      "pontos": -3
     },
     {
-     "fonte": "Cointelegraph",
-     "titulo": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
-     "pontos": -2
-    },
-    {
      "fonte": "Livecoins",
      "titulo": "Possível ataque hacker contra corretora Brasil Bitcoin leva R$ 38 milhões em cripto da empresa",
      "pontos": -2
@@ -203,9 +198,14 @@
      "fonte": "Livecoins",
      "titulo": "Bitcoin perde os US$ 50 mil com ataque dos EUA a Cuba",
      "pontos": -2
+    },
+    {
+     "fonte": "Livecoins",
+     "titulo": "Anbima lança guia para prevenção de fraudes no mercado de ativos virtuais",
+     "pontos": -2
     }
    ],
-   "atualizado_em": "2026-12-30T00:24:57.649808+00:00"
+   "atualizado_em": "2026-12-30T07:49:45.422446+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
