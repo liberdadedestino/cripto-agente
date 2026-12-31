@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-31T10:35:15.091207+00:00",
+ "atualizado_em": "2026-12-31T18:36:53.190895+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -46,9 +46,9 @@
   "timeframe": "1h (tendência maior 4h)",
   "trades": 11,
   "taxa_acerto_pct": 72.7,
-  "resultado_total_r": 6.73,
-  "expectativa_r": 0.611,
-  "profit_factor": 2.87,
+  "resultado_total_r": 6.71,
+  "expectativa_r": 0.61,
+  "profit_factor": 2.86,
   "drawdown_max_r": 1.24,
   "custos": "taxa 0,10% + slippage 0,05% por lado",
   "ultimos_trades": [
@@ -123,7 +123,7 @@
     "motivo_saida": "alvo"
    }
   ],
-  "executado_em": "2026-12-31T10:35:15.091076+00:00",
+  "executado_em": "2026-12-31T18:36:53.190775+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,17 +144,17 @@
   ]
  },
  "estado": {
-  "preco_btc": 50817.09,
+  "preco_btc": 49077.06,
   "regime_1h": "tendência",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": 3.6,
-   "rotulo": "momento neutro",
-   "variacao_1h_pct": -0.16,
-   "variacao_4h_pct": -0.33,
-   "variacao_24h_pct": 4.06,
-   "volume_relativo_1h": 0.36,
+   "score": -29.9,
+   "rotulo": "pressão vendedora",
+   "variacao_1h_pct": -0.15,
+   "variacao_4h_pct": -3.27,
+   "variacao_24h_pct": 1.53,
+   "volume_relativo_1h": 0.22,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
    "acima_vwap": false,
@@ -170,13 +170,13 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2026-12-31T10:35:16.773155+00:00",
+  "atualizado_em": "2026-12-31T18:36:55.507173+00:00",
   "vies_manchetes": {
-   "score": -11,
+   "score": -12,
    "rotulo": "vendedor",
    "manchetes_avaliadas": 70,
-   "positivas": 8,
-   "negativas": 16,
+   "positivas": 7,
+   "negativas": 17,
    "neutras": 46,
    "destaques": [
     {
@@ -205,7 +205,7 @@
      "pontos": -2
     }
    ],
-   "atualizado_em": "2026-12-31T10:35:16.773155+00:00"
+   "atualizado_em": "2026-12-31T18:36:55.507173+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
@@ -216,8 +216,8 @@
   ],
   "fontes_erro": [],
   "leitura_x": {
-   "atualizado_em": "2026-12-30T11:40:00+00:00",
-   "resumo": "Sentimento vendedor forte no X (BTC -55, ETH -60; confiança 6/10): BTC ~US$ 48 mil (YTD ~-45%) com Medo & Ganância 10 (medo extremo). Saída de 2.000 BTC da Kraken para a Abraxas Capital (~US$ 97 mi) e fechamento de 9 dos 15 ETFs cripto da 21Shares nos EUA concentram a demanda residual em BTC/stables, sem rotação pra alts/memecoins. Riscos: exploit/dump em Bittensor (TAO/WTAO), hack na Brasil Bitcoin (~US$ 6,7 mi), baixa liquidez de fim de ano, tax-loss harvesting e minutos do Fed.",
+   "atualizado_em": "2026-12-31T13:02:00+00:00",
+   "resumo": "Sentimento comprador no X (BTC +35, ETH +40; confiança 7/10): recuperação pra ~US$ 51 mil com short squeeze (~US$ 595 mi em shorts liquidados em 24h, BTC ~US$ 340 mi e ETH ~US$ 156 mi) e ETF spot BTC voltando a inflow (+US$ 53,2 mi em 30/12, FBTC +US$ 56,7 mi; ETH +~US$ 22 mi). Medo & Ganância ainda em 19 (medo extremo) e Fed hawkish limitam a euforia; rotação leve pra alts/privacy (ZEC, DASH, STRK). Riscos: hack Bittensor, ata do Fed hawkish, jobless claims hoje e baixa liquidez de Ano Novo.",
    "fonte": "Leitura manual do X via Grok (não é ao vivo)"
   },
   "aviso": "Leitura de contexto, não recomendação de investimento."
