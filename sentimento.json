@@ -50,8 +50,8 @@
   }
  ],
  "leitura_x": {
-  "atualizado_em": "2026-12-30T11:40:00+00:00",
-  "resumo": "Sentimento vendedor forte no X (BTC -55, ETH -60; confiança 6/10): BTC ~US$ 48 mil (YTD ~-45%) com Medo & Ganância 10 (medo extremo). Saída de 2.000 BTC da Kraken para a Abraxas Capital (~US$ 97 mi) e fechamento de 9 dos 15 ETFs cripto da 21Shares nos EUA concentram a demanda residual em BTC/stables, sem rotação pra alts/memecoins. Riscos: exploit/dump em Bittensor (TAO/WTAO), hack na Brasil Bitcoin (~US$ 6,7 mi), baixa liquidez de fim de ano, tax-loss harvesting e minutos do Fed.",
+  "atualizado_em": "2026-12-31T13:02:00+00:00",
+  "resumo": "Sentimento comprador no X (BTC +35, ETH +40; confiança 7/10): recuperação pra ~US$ 51 mil com short squeeze (~US$ 595 mi em shorts liquidados em 24h, BTC ~US$ 340 mi e ETH ~US$ 156 mi) e ETF spot BTC voltando a inflow (+US$ 53,2 mi em 30/12, FBTC +US$ 56,7 mi; ETH +~US$ 22 mi). Medo & Ganância ainda em 19 (medo extremo) e Fed hawkish limitam a euforia; rotação leve pra alts/privacy (ZEC, DASH, STRK). Riscos: hack Bittensor, ata do Fed hawkish, jobless claims hoje e baixa liquidez de Ano Novo.",
   "fonte": "Leitura manual do X via Grok (não é ao vivo)"
  },
  "aviso": "Leitura de contexto, não recomendação de investimento."
