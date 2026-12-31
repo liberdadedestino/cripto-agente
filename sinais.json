@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-30T21:59:07.835437+00:00",
+ "atualizado_em": "2026-12-31T02:28:45.681388+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -46,9 +46,9 @@
   "timeframe": "1h (tendência maior 4h)",
   "trades": 11,
   "taxa_acerto_pct": 72.7,
-  "resultado_total_r": 5.5,
-  "expectativa_r": 0.5,
-  "profit_factor": 2.53,
+  "resultado_total_r": 6.74,
+  "expectativa_r": 0.612,
+  "profit_factor": 2.87,
   "drawdown_max_r": 1.24,
   "custos": "taxa 0,10% + slippage 0,05% por lado",
   "ultimos_trades": [
@@ -119,11 +119,11 @@
     "em": "2026-12-30T16:00:00+00:00",
     "direcao": "long",
     "regime": "tendência",
-    "resultado_r": 0.008,
-    "motivo_saida": "tempo"
+    "resultado_r": 1.24,
+    "motivo_saida": "alvo"
    }
   ],
-  "executado_em": "2026-12-30T21:59:07.835301+00:00",
+  "executado_em": "2026-12-31T02:28:45.681265+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,24 +144,24 @@
   ]
  },
  "estado": {
-  "preco_btc": 48842.88,
-  "regime_1h": "transição",
+  "preco_btc": 51002.81,
+  "regime_1h": "tendência",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": 28.0,
-   "rotulo": "pressão compradora",
-   "variacao_1h_pct": 1.17,
-   "variacao_4h_pct": 0.88,
-   "variacao_24h_pct": 1.47,
-   "volume_relativo_1h": 1.27,
+   "score": 47.2,
+   "rotulo": "pressão compradora forte",
+   "variacao_1h_pct": 0.29,
+   "variacao_4h_pct": 2.73,
+   "variacao_24h_pct": 5.75,
+   "volume_relativo_1h": 0.48,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
    "acima_vwap": true,
-   "fear_and_greed": 10
+   "fear_and_greed": 19
   },
   "sentimento": {
-   "valor": 10,
+   "valor": 19,
    "rotulo": "Extreme Fear"
   },
   "banca_referencia_usd": 1000.0,
@@ -170,14 +170,14 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2026-12-30T21:59:09.311455+00:00",
+  "atualizado_em": "2026-12-31T02:28:48.624407+00:00",
   "vies_manchetes": {
    "score": -10,
    "rotulo": "neutro",
    "manchetes_avaliadas": 70,
-   "positivas": 8,
-   "negativas": 15,
-   "neutras": 47,
+   "positivas": 7,
+   "negativas": 14,
+   "neutras": 49,
    "destaques": [
     {
      "fonte": "Portal do Bitcoin",
@@ -205,7 +205,7 @@
      "pontos": -2
     }
    ],
-   "atualizado_em": "2026-12-30T21:59:09.311455+00:00"
+   "atualizado_em": "2026-12-31T02:28:48.624407+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
