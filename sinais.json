@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-31T02:28:45.681388+00:00",
+ "atualizado_em": "2026-12-31T10:35:15.091207+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -46,8 +46,8 @@
   "timeframe": "1h (tendência maior 4h)",
   "trades": 11,
   "taxa_acerto_pct": 72.7,
-  "resultado_total_r": 6.74,
-  "expectativa_r": 0.612,
+  "resultado_total_r": 6.73,
+  "expectativa_r": 0.611,
   "profit_factor": 2.87,
   "drawdown_max_r": 1.24,
   "custos": "taxa 0,10% + slippage 0,05% por lado",
@@ -123,7 +123,7 @@
     "motivo_saida": "alvo"
    }
   ],
-  "executado_em": "2026-12-31T02:28:45.681265+00:00",
+  "executado_em": "2026-12-31T10:35:15.091076+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,20 +144,20 @@
   ]
  },
  "estado": {
-  "preco_btc": 51002.81,
+  "preco_btc": 50817.09,
   "regime_1h": "tendência",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": 47.2,
-   "rotulo": "pressão compradora forte",
-   "variacao_1h_pct": 0.29,
-   "variacao_4h_pct": 2.73,
-   "variacao_24h_pct": 5.75,
-   "volume_relativo_1h": 0.48,
+   "score": 3.6,
+   "rotulo": "momento neutro",
+   "variacao_1h_pct": -0.16,
+   "variacao_4h_pct": -0.33,
+   "variacao_24h_pct": 4.06,
+   "volume_relativo_1h": 0.36,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
-   "acima_vwap": true,
+   "acima_vwap": false,
    "fear_and_greed": 19
   },
   "sentimento": {
@@ -170,14 +170,14 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2026-12-31T02:28:48.624407+00:00",
+  "atualizado_em": "2026-12-31T10:35:16.773155+00:00",
   "vies_manchetes": {
-   "score": -10,
-   "rotulo": "neutro",
+   "score": -11,
+   "rotulo": "vendedor",
    "manchetes_avaliadas": 70,
-   "positivas": 7,
-   "negativas": 14,
-   "neutras": 49,
+   "positivas": 8,
+   "negativas": 16,
+   "neutras": 46,
    "destaques": [
     {
      "fonte": "Portal do Bitcoin",
@@ -205,7 +205,7 @@
      "pontos": -2
     }
    ],
-   "atualizado_em": "2026-12-31T02:28:48.624407+00:00"
+   "atualizado_em": "2026-12-31T10:35:16.773155+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
