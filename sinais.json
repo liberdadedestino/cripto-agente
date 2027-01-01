@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2026-12-31T18:36:53.190895+00:00",
+ "atualizado_em": "2027-01-01T00:17:56.399765+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -44,11 +44,11 @@
  "backtest": {
   "periodo_dias": 41.6,
   "timeframe": "1h (tendência maior 4h)",
-  "trades": 11,
-  "taxa_acerto_pct": 72.7,
-  "resultado_total_r": 6.71,
-  "expectativa_r": 0.61,
-  "profit_factor": 2.86,
+  "trades": 10,
+  "taxa_acerto_pct": 70.0,
+  "resultado_total_r": 5.43,
+  "expectativa_r": 0.543,
+  "profit_factor": 2.51,
   "drawdown_max_r": 1.24,
   "custos": "taxa 0,10% + slippage 0,05% por lado",
   "ultimos_trades": [
@@ -123,7 +123,7 @@
     "motivo_saida": "alvo"
    }
   ],
-  "executado_em": "2026-12-31T18:36:53.190775+00:00",
+  "executado_em": "2027-01-01T00:17:56.399666+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,17 +144,17 @@
   ]
  },
  "estado": {
-  "preco_btc": 49077.06,
+  "preco_btc": 49433.72,
   "regime_1h": "tendência",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": -29.9,
-   "rotulo": "pressão vendedora",
-   "variacao_1h_pct": -0.15,
-   "variacao_4h_pct": -3.27,
-   "variacao_24h_pct": 1.53,
-   "volume_relativo_1h": 0.22,
+   "score": -17.0,
+   "rotulo": "momento neutro",
+   "variacao_1h_pct": 0.1,
+   "variacao_4h_pct": 0.3,
+   "variacao_24h_pct": -3.14,
+   "volume_relativo_1h": 0.14,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
    "acima_vwap": false,
@@ -170,7 +170,7 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2026-12-31T18:36:55.507173+00:00",
+  "atualizado_em": "2027-01-01T00:17:58.762570+00:00",
   "vies_manchetes": {
    "score": -12,
    "rotulo": "vendedor",
@@ -205,7 +205,7 @@
      "pontos": -2
     }
    ],
-   "atualizado_em": "2026-12-31T18:36:55.507173+00:00"
+   "atualizado_em": "2027-01-01T00:17:58.762570+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
