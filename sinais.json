@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2027-01-01T08:03:53.825445+00:00",
+ "atualizado_em": "2027-01-01T16:35:43.886842+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -123,7 +123,7 @@
     "motivo_saida": "alvo"
    }
   ],
-  "executado_em": "2027-01-01T08:03:53.825328+00:00",
+  "executado_em": "2027-01-01T16:35:43.886731+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,20 +144,20 @@
   ]
  },
  "estado": {
-  "preco_btc": 49416.31,
-  "regime_1h": "transição",
+  "preco_btc": 49100.0,
+  "regime_1h": "lateral",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": -6.3,
+   "score": -13.3,
    "rotulo": "momento neutro",
-   "variacao_1h_pct": -0.01,
-   "variacao_4h_pct": 0.56,
-   "variacao_24h_pct": -3.12,
-   "volume_relativo_1h": 0.05,
+   "variacao_1h_pct": -0.0,
+   "variacao_4h_pct": -0.57,
+   "variacao_24h_pct": -0.14,
+   "volume_relativo_1h": 0.55,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
-   "acima_vwap": true,
+   "acima_vwap": false,
    "fear_and_greed": 19
   },
   "sentimento": {
@@ -170,14 +170,14 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2027-01-01T08:03:56.637620+00:00",
+  "atualizado_em": "2027-01-01T16:35:46.429933+00:00",
   "vies_manchetes": {
-   "score": -12,
+   "score": -13,
    "rotulo": "vendedor",
    "manchetes_avaliadas": 70,
-   "positivas": 7,
-   "negativas": 17,
-   "neutras": 46,
+   "positivas": 5,
+   "negativas": 18,
+   "neutras": 47,
    "destaques": [
     {
      "fonte": "Portal do Bitcoin",
@@ -190,11 +190,6 @@
      "pontos": -2
     },
     {
-     "fonte": "Livecoins",
-     "titulo": "Bitcoin perde os US$ 50 mil com ataque dos EUA a Cuba",
-     "pontos": -2
-    },
-    {
      "fonte": "Portal do Bitcoin",
      "titulo": "Coinbase perde US$ 86 milhões em hack no Natal",
      "pontos": -2
@@ -203,9 +198,14 @@
      "fonte": "Portal do Bitcoin",
      "titulo": "Bitcoin hoje: BTC cai para US$ 48 mil após ataque dos EUA a Cuba",
      "pontos": -2
+    },
+    {
+     "fonte": "CoinDesk",
+     "titulo": "If Senate Banking Committee returns to crypto gatekeeping, here's who the industry faces",
+     "pontos": -1
     }
    ],
-   "atualizado_em": "2027-01-01T08:03:56.637620+00:00"
+   "atualizado_em": "2027-01-01T16:35:46.429933+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
@@ -216,8 +216,8 @@
   ],
   "fontes_erro": [],
   "leitura_x": {
-   "atualizado_em": "2026-12-31T13:02:00+00:00",
-   "resumo": "Sentimento comprador no X (BTC +35, ETH +40; confiança 7/10): recuperação pra ~US$ 51 mil com short squeeze (~US$ 595 mi em shorts liquidados em 24h, BTC ~US$ 340 mi e ETH ~US$ 156 mi) e ETF spot BTC voltando a inflow (+US$ 53,2 mi em 30/12, FBTC +US$ 56,7 mi; ETH +~US$ 22 mi). Medo & Ganância ainda em 19 (medo extremo) e Fed hawkish limitam a euforia; rotação leve pra alts/privacy (ZEC, DASH, STRK). Riscos: hack Bittensor, ata do Fed hawkish, jobless claims hoje e baixa liquidez de Ano Novo.",
+   "atualizado_em": "2027-01-01T12:52:00+00:00",
+   "resumo": "Sentimento vendedor no X (BTC -55, ETH -40; confiança 6/10): BTC falhou em segurar US$ 51 mil após short squeeze (spike US$ 51.691 liquidou ~US$ 600 mi em shorts, fechou ~US$ 49.383) e Medo & Ganância segue em medo extremo (~18). ETH com força relativa e acumulação de whales, mas ETF spot ETH teve saída de ~US$ 19,4 mi em 31/12. Riscos: Fed hawkish, liquidez fina de Ano Novo e headlines quânticas/AI; EUA apreenderam ~US$ 475 mi em cripto iraniana (CENTCOM). Rotação defensiva BTC/stables, sem hype setorial dominante.",
    "fonte": "Leitura manual do X via Grok (não é ao vivo)"
   },
   "aviso": "Leitura de contexto, não recomendação de investimento."
