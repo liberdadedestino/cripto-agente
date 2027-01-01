@@ -50,8 +50,8 @@
   }
  ],
  "leitura_x": {
-  "atualizado_em": "2026-12-31T13:02:00+00:00",
-  "resumo": "Sentimento comprador no X (BTC +35, ETH +40; confiança 7/10): recuperação pra ~US$ 51 mil com short squeeze (~US$ 595 mi em shorts liquidados em 24h, BTC ~US$ 340 mi e ETH ~US$ 156 mi) e ETF spot BTC voltando a inflow (+US$ 53,2 mi em 30/12, FBTC +US$ 56,7 mi; ETH +~US$ 22 mi). Medo & Ganância ainda em 19 (medo extremo) e Fed hawkish limitam a euforia; rotação leve pra alts/privacy (ZEC, DASH, STRK). Riscos: hack Bittensor, ata do Fed hawkish, jobless claims hoje e baixa liquidez de Ano Novo.",
+  "atualizado_em": "2027-01-01T12:52:00+00:00",
+  "resumo": "Sentimento vendedor no X (BTC -55, ETH -40; confiança 6/10): BTC falhou em segurar US$ 51 mil após short squeeze (spike US$ 51.691 liquidou ~US$ 600 mi em shorts, fechou ~US$ 49.383) e Medo & Ganância segue em medo extremo (~18). ETH com força relativa e acumulação de whales, mas ETF spot ETH teve saída de ~US$ 19,4 mi em 31/12. Riscos: Fed hawkish, liquidez fina de Ano Novo e headlines quânticas/AI; EUA apreenderam ~US$ 475 mi em cripto iraniana (CENTCOM). Rotação defensiva BTC/stables, sem hype setorial dominante.",
   "fonte": "Leitura manual do X via Grok (não é ao vivo)"
  },
  "aviso": "Leitura de contexto, não recomendação de investimento."
