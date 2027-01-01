@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "atualizado_em": "2027-01-01T00:17:56.399765+00:00",
+ "atualizado_em": "2027-01-01T08:03:53.825445+00:00",
  "sinais": [
   {
    "id": "202612210844-BTC-short",
@@ -123,7 +123,7 @@
     "motivo_saida": "alvo"
    }
   ],
-  "executado_em": "2027-01-01T00:17:56.399666+00:00",
+  "executado_em": "2027-01-01T08:03:53.825328+00:00",
   "aviso": "Backtest é simulação no passado com regras simplificadas; não garante resultado futuro."
  },
  "estatisticas": {
@@ -144,20 +144,20 @@
   ]
  },
  "estado": {
-  "preco_btc": 49433.72,
-  "regime_1h": "tendência",
+  "preco_btc": 49416.31,
+  "regime_1h": "transição",
   "tendencia_maior": "sem alinhamento",
   "sinais_pausados_hoje": false,
   "momentum": {
-   "score": -17.0,
+   "score": -6.3,
    "rotulo": "momento neutro",
-   "variacao_1h_pct": 0.1,
-   "variacao_4h_pct": 0.3,
-   "variacao_24h_pct": -3.14,
-   "volume_relativo_1h": 0.14,
+   "variacao_1h_pct": -0.01,
+   "variacao_4h_pct": 0.56,
+   "variacao_24h_pct": -3.12,
+   "volume_relativo_1h": 0.05,
    "rompeu_maxima_24h": false,
    "rompeu_minima_24h": false,
-   "acima_vwap": false,
+   "acima_vwap": true,
    "fear_and_greed": 19
   },
   "sentimento": {
@@ -170,7 +170,7 @@
  },
  "sentimento_painel": {
   "versao": 1,
-  "atualizado_em": "2027-01-01T00:17:58.762570+00:00",
+  "atualizado_em": "2027-01-01T08:03:56.637620+00:00",
   "vies_manchetes": {
    "score": -12,
    "rotulo": "vendedor",
@@ -205,7 +205,7 @@
      "pontos": -2
     }
    ],
-   "atualizado_em": "2027-01-01T00:17:58.762570+00:00"
+   "atualizado_em": "2027-01-01T08:03:56.637620+00:00"
   },
   "fontes_ok": [
    "CoinDesk",
